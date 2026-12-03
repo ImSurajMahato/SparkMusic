@@ -174,8 +174,7 @@ private fun PlayAgainCard(
             .focusRing(cardShape)
             .focusable()
             .semantics(mergeDescendants = true) {}
-            .background(DesignColors.SettingsCard, cardShape)
-            .border(1.dp, DesignColors.Divider, cardShape)
+            .glassCard(cardShape)
             .padding(start = DesignSpacing.Space16, end = DesignSpacing.Space4, top = DesignSpacing.Space8, bottom = DesignSpacing.Space16),
         verticalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
     ) {

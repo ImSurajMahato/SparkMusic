@@ -35,8 +35,7 @@ internal fun SettingsSection(title: StringResource, content: @Composable ColumnS
         Modifier
             .fillMaxWidth()
             .padding(horizontal = DesignSpacing.SettingsCardInset)
-            .clip(RoundedCornerShape(DesignSpacing.SettingsCardCorner))
-            .background(DesignColors.SettingsCard),
+            .glassCard(),
         content = content,
     )
 }

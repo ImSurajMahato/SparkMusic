@@ -505,9 +505,9 @@ class YMusicApplication : Application() {
             autoDownload = { settings.flow(AppSettings.autoDownloadUpdates).value },
             autoDownloadFailed = { settings.flow(AppSettings.updateAutoDownloadFailed).value },
             rememberAutoDownloadFailed = { settings.put(AppSettings.updateAutoDownloadFailed, it) },
-            freshConfig = { remoteConfig.awaitFresh(timeoutMs = 3_000L) },
+            freshConfig = { null },
             downloadSite = { remoteConfig.config.value.features.downloadPageUrl },
-            configUpdates = remoteConfig.appUpdate,
+            configUpdates = kotlinx.coroutines.flow.MutableStateFlow<io.ymusic.remoteconfig.AppUpdate?>(null),
         )
         updates.pruneDownloads()
         return SharedServices(http, cookies, settings, engines, cacheStore, mediaStore, playerJs, imageLoader, stats, updates, api, remoteConfig, runningBundles)

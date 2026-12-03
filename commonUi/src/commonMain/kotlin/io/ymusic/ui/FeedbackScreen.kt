@@ -326,7 +326,7 @@ private fun InfoCard(info: FeedbackInfo, copied: Boolean, onCopy: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(DesignColors.SettingsCard, RoundedCornerShape(DesignSpacing.SettingsCardCorner))
+            .glassCard()
             .padding(start = DesignSpacing.Space16, end = DesignSpacing.Space4, top = DesignSpacing.Space4, bottom = DesignSpacing.Space16),
         verticalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
     ) {
