@@ -8,7 +8,7 @@ internal class AppLinks(config: RemoteConfigData?) {
     // feature flags must not swap these back to the original project's links.
     val website: String = "https://github.com/ImSurajMahato/SparkMusic"
     val telegram: String = "https://t.me/pearlspark"
-    val feedbackEmail: String = "suraj.m.7816@gmail.com"
+    val feedbackEmail: String = "admin@sparkkosh.com"
     val feedbackIssue: String = "https://github.com/ImSurajMahato/SparkMusic/issues/new"
     val sourceCode: String = "https://github.com/ImSurajMahato/SparkMusic"
     val terms: String = "https://github.com/ImSurajMahato/SparkMusic/blob/master/TERMS.md"
