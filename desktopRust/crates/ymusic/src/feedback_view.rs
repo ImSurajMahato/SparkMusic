@@ -19,8 +19,8 @@ use crate::graph::{AppGraph, on_core};
 use crate::settings_view::HOVER_ALPHA;
 use crate::telemetry::{AppLogs, CRASH_REPORTS_KEY, crash_reports_allowed, feedback_available};
 
-const FEEDBACK_EMAIL: &str = "feedback@ymusic.io";
-const FEEDBACK_ISSUE_URL: &str = "https://github.com/ymusic-io/YMusicV4/issues/new";
+const FEEDBACK_EMAIL: &str = "admin@sparkkosh.com";
+const FEEDBACK_ISSUE_URL: &str = "https://github.com/ImSurajMahato/SparkMusic/issues/new";
 pub const TELEGRAM_URL: &str = "https://t.me/ymusic_io";
 const DEVICE_ID_KEY: &str = "telemetry.deviceId";
 

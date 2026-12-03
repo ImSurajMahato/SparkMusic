@@ -54,7 +54,7 @@ const RAIL_EXPANDED: f32 = 280.;
 /// The rail's logo, larger than the JVM rail's 24 so the mark reads at a glance.
 const RAIL_LOGO: f32 = 32.;
 const DRAWER_WIDTH: f32 = 300.;
-const WEBSITE: &str = "https://ymusic.io";
+const WEBSITE: &str = "https://github.com/ImSurajMahato/SparkMusic";
 /// The bars' and the rail's buttons, as arrow stops.
 const CHROME_RAIL_TOGGLE: usize = 0;
 const CHROME_BACK: usize = 1;
@@ -2143,13 +2143,13 @@ impl Shell {
             .when(expanded, |header| header.pr_4().child(self.brand(RAIL_LOGO, cx)))
             .into_any_element();
         let website = expanded.then(|| {
-            focusable(div().id("website").role(Role::Link).aria_label("ymusic.io"), cx)
+            focusable(div().id("website").role(Role::Link).aria_label("github.com/ImSurajMahato/SparkMusic"), cx)
                 .ml(px(RAIL_ICON_START - 4.))
                 .p_1()
                 .text_xs()
                 .text_color(theme.muted_foreground)
                 .cursor_pointer()
-                .child("ymusic.io")
+                .child("github.com/ImSurajMahato/SparkMusic")
                 .on_click(|_, _, cx| cx.open_url(WEBSITE))
         });
         let check_update = expanded

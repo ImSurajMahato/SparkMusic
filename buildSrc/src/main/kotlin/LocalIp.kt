@@ -2,7 +2,7 @@ import org.gradle.api.GradleException
 import org.gradle.api.Project
 
 /**
- * `-PuseLocalServerIp`: point the build at a dev YMusic server on the local network,
+ * `-PuseLocalServerIp`: point the build at a dev server on the local network,
  * `http://<local.server.ip>:<local.server.port, default 8787>` from local.properties, instead of
  * `remote.config.url`. Off by default; a release is never built with it.
  */

@@ -7,7 +7,7 @@ import android.net.Uri
 import android.provider.Settings
 
 /**
- * YMusic Files (github.com/ymusic-io/android-saf): on Android 11+ without a system folder picker it holds all-files
+ * A folder-picker helper app: on Android 11+ without a system folder picker it holds all-files
  * access and hands YMusic the folders the user picks as writable SAF trees. The user installs it themselves; the
  * remote config names its package and download link.
  */

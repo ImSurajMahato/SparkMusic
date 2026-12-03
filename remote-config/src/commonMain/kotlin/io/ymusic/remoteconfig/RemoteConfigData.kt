@@ -181,11 +181,11 @@ class Features(private val flags: JsonObject = EMPTY_JSON) {
             .map { it.trim() }
             .filter { it.isNotEmpty() }
 
-    /** Android 11+ without a system folder picker: the package of the YMusic Files helper; "" = no helper. */
-    val safHelperPackage: String get() = flags.stringOrNull("safHelperPackage") ?: "io.ymusic.android.saf"
+    /** Android 11+ without a system folder picker: the package of a helper app; "" = no helper. Spark Music ships none. */
+    val safHelperPackage: String get() = flags.stringOrNull("safHelperPackage") ?: ""
 
     /** Where the user downloads that helper (they install it themselves); "" = no helper. */
-    val safHelperUrl: String get() = flags.stringOrNull("safHelperUrl") ?: "https://github.com/ymusic-io/android-saf/releases"
+    val safHelperUrl: String get() = flags.stringOrNull("safHelperUrl") ?: ""
 
     /** The oldest helper versionCode this build accepts; an older install is sent to [safHelperUrl] to update. */
     val safHelperMinVersion: Long get() = flags.longOrNull("safHelperMinVersion") ?: 1L

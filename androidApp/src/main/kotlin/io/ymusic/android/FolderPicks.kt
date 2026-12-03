@@ -12,7 +12,7 @@ internal class FolderPicks {
     /** The whole pick, completed by the system picker's result or by a fallback picker. */
     var tree: CompletableDeferred<Uri?>? = null
 
-    /** The YMusic Files pick inside [tree]'s fallback. */
+    /** The helper app pick inside [tree]'s fallback. */
     var companion: CompletableDeferred<android.net.Uri?>? = null
 
     /** Whether the open pick only accepts a writable folder (the download location). */

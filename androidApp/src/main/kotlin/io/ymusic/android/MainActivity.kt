@@ -166,7 +166,7 @@ class MainActivity : FragmentActivity() {
     }
 
     /** Launches the SAF folder picker and suspends until the user picks a tree (or cancels → null). Without
-     *  one: browsing storage paths up to Android 10 (a `file://` uri), the YMusic Files helper from 11. The system
+     *  one: browsing storage paths up to Android 10 (a `file://` uri), a helper app from 11. The system
      *  picker can't be told [writable]; the download location's test write catches a read-only pick there. */
     private val pickFolder: suspend (Boolean) -> Uri? = { writable ->
         folderPicks.tree?.complete(null) // a prior pick still open → abandon it
@@ -249,7 +249,7 @@ class MainActivity : FragmentActivity() {
         (application as YMusicApplication).adoptFolderPick(treeUri, writable)
     }
 
-    /** The YMusic Files folder pick: a SAF tree, or null when canceled or the user has yet to install the helper. */
+    /** The helper app folder pick: a SAF tree, or null when canceled or no helper is configured. */
     private suspend fun pickFolderWithCompanion(writable: Boolean): Uri? {
         val log = (application as YMusicApplication).rootLogger.fork("storage-companion")
         val features = (application as YMusicApplication).services.await().remoteConfig.awaitLoaded().features
@@ -291,7 +291,7 @@ class MainActivity : FragmentActivity() {
             companionPickLauncher.launch(StorageCompanion.pickFolderIntent(helper, writable))
         } catch (e: ActivityNotFoundException) {
             folderPicks.companion = null
-            val error = TechnicalException("E50011", "the installed YMusic Files has no folder picker", cause = e)
+            val error = TechnicalException("E50011", "the installed folder picker helper has no folder picker", cause = e)
             log.captureError(error)
             folderPickerIssue.value = FolderPickerIssue.Failed(error.code)
             return null
@@ -978,8 +978,8 @@ private fun FolderPickerIssueDialog(issue: FolderPickerIssue, onOpenSettings: (S
         FolderPickerIssue.Unsupported -> FolderPickDialog(resString(Res.string.folder_picker_missing), onDismiss = onDismiss)
         // English only by choice: only self-built or re-signed copies get here.
         is FolderPickerIssue.ForeignSignature -> FolderPickDialog(
-            message = "YMusic Files is installed, but it isn't signed with the same key as this copy of YMusic, so " +
-                "YMusic can't use it. Install both apps from their official releases, or uninstall YMusic Files.",
+            message = "The folder picker helper is installed, but it isn't signed with the same key as this copy of " +
+                "Spark Music, so Spark Music can't use it. Install both apps from their official releases, or uninstall the helper.",
             action = resString(Res.string.folder_picker_open_settings),
             onAction = { onOpenSettings(issue.packageName) },
             onDismiss = onDismiss,

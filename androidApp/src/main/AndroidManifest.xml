@@ -25,10 +25,8 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
-    <!-- Android 11+ package visibility: premium is "the Support Development app is installed", and
-         Donate starts its donation screen. The folder picker tells a disabled system Files app from a missing one. -->
+    <!-- Android 11+ package visibility: the folder picker tells a disabled system Files app from a missing one. -->
     <queries>
-        <package android:name="com.kdev.ymusic.support" />
         <package android:name="com.google.android.documentsui" />
         <package android:name="com.android.documentsui" />
         <intent>
@@ -42,9 +40,9 @@
         </intent>
     </queries>
 
-    <!-- YMusic Files, the folder picker on Android 11+ devices without one (its package comes from the remote
-         config, so it is found by its action), the screens that grant it All files access, and a browser for its
-         download link (StorageCompanion). -->
+    <!-- An optional folder-picker helper app on Android 11+ devices without one (its package comes from the
+         remote config, so it is found by its action), the screens that grant it All files access, and a browser
+         for its download link (StorageCompanion). -->
     <queries>
         <!-- Every handler of the system folder pick, to launch only a trusted one (MainActivity.trustedFolderPicker). -->
         <intent>
@@ -110,25 +108,6 @@
                 <data android:host="youtu.be" />
             </intent-filter>
 
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
-                <data android:host="ymusic.io" />
-                <data android:host="www.ymusic.io" />
-                <data android:pathPrefix="/watch" />
-                <data android:pathPrefix="/shorts/" />
-                <data android:pathPrefix="/live/" />
-                <data android:pathPrefix="/playlist" />
-                <data android:pathPrefix="/channel" />
-                <data android:pathPrefix="/c/" />
-                <data android:pathPrefix="/user/" />
-                <data android:pathPrefix="/@" />
-                <data android:pathPrefix="/results" />
-                <data android:pathPrefix="/search" />
-            </intent-filter>
 
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

@@ -143,7 +143,7 @@ const fn component(name: &'static str, license: &'static str, url: &'static str)
 
 /// The shipped third-party components, hand-maintained alongside the workspace manifests: build-only
 /// crates (cc, build scripts) are not distributed and stay out. FFmpeg is built LGPL (no
-/// `--enable-gpl`), from github.com/ymusic-io/ffmpeg-build.
+/// `--enable-gpl`), from github.com/ImSurajMahato/ffmpeg-build.
 const COMPONENTS: &[Component] = &[
     component("gpui (Zed Industries)", "Apache-2.0", "https://github.com/zed-industries/zed"),
     component("gpui-kit", "Apache-2.0", "https://github.com/longbridge/gpui-kit"),
@@ -156,7 +156,7 @@ const COMPONENTS: &[Component] = &[
     component("rusqlite", "MIT", "https://github.com/rusqlite/rusqlite"),
     component("SQLite", "Public Domain", "https://sqlite.org"),
     component("QuickJS (Fabrice Bellard, Charlie Gordon)", "MIT", "https://bellard.org/quickjs/"),
-    component("FFmpeg (libav* libraries, ffmpeg CLI)", "LGPL-2.1+", "https://github.com/ymusic-io/ffmpeg-build"),
+    component("FFmpeg (libav* libraries, ffmpeg CLI)", "LGPL-2.1+", "https://github.com/ImSurajMahato/ffmpeg-build"),
     component("libvpx (linked into FFmpeg)", "BSD-3-Clause", "https://chromium.googlesource.com/webm/libvpx"),
     component("dav1d (linked into FFmpeg)", "BSD-2-Clause", "https://code.videolan.org/videolan/dav1d"),
     component("LAME (linked into FFmpeg)", "LGPL-2.0+", "https://lame.sourceforge.io"),

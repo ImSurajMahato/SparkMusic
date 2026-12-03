@@ -188,11 +188,11 @@ class YMusicApplication : Application() {
 
     private val _premium = MutableStateFlow(false)
 
-    /** The Support Development app is installed ([SupportApp]); re-checked on every resume. */
+    /** Premium is always off in Spark Music; the original support app means nothing here. */
     val premium: StateFlow<Boolean> = _premium
 
     fun refreshPremium() {
-        _premium.value = SupportApp.installed(this)
+        _premium.value = false // Spark Music: nothing to unlock via anyone else's support app
     }
 
     /** The resumed MainActivity, for launches that must stay in YMusic's task (Donate). */
