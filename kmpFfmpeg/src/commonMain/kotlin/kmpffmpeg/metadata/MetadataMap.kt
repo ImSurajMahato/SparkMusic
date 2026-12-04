@@ -2,7 +2,7 @@ package kmpffmpeg.metadata
 
 /**
  * A case-insensitive bag of container/stream tags (`title`, `artist`, …) as printed by `ffmpeg -i`.
- * Ported from YMusic-legacy unchanged except for the package: the accessors pick the first key that
+ * Ported from SparkMusic-legacy unchanged except for the package: the accessors pick the first key that
  * matches a known synonym list, so callers don't care whether a Matroska file spells it `ARTIST` or an
  * MP4 spells it `artist`.
  */

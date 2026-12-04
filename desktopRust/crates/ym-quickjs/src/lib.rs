@@ -1,4 +1,4 @@
-//! Our QuickJS binding: the vendored engine and C pipe transport from the YMusicV4 checkout, with
+//! Our QuickJS binding: the vendored engine and C pipe transport from the SparkMusicV4 checkout, with
 //! the multiplexed, flow-controlled pipe layer on a dedicated engine thread.
 
 mod ffi;

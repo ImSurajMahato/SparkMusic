@@ -8,14 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		00A88C3E9253DF259B7FE87B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 18C8D078B49650D89DC48C73 /* Foundation.framework */; };
-		3B45458081F68C421DF7C030 /* webview_ymusic.js in Resources */ = {isa = PBXBuildFile; fileRef = 2166929D134EA69EE27405B5 /* webview_ymusic.js */; };
+		3B45458081F68C421DF7C030 /* webview_sparkmusic.js in Resources */ = {isa = PBXBuildFile; fileRef = 2166929D134EA69EE27405B5 /* webview_sparkmusic.js */; };
 		4462DFF6C97CB496F8636536 /* sample.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 5FB312AAAC39E9BA8B11DC3E /* sample.mp4 */; };
 		948815592B896B018AA14513 /* PlayerLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = B517910F8715033504A3F9CC /* PlayerLab.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		18C8D078B49650D89DC48C73 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		2166929D134EA69EE27405B5 /* webview_ymusic.js */ = {isa = PBXFileReference; includeInIndex = 1; path = webview_ymusic.js; sourceTree = "<group>"; };
+		2166929D134EA69EE27405B5 /* webview_sparkmusic.js */ = {isa = PBXFileReference; includeInIndex = 1; path = webview_sparkmusic.js; sourceTree = "<group>"; };
 		5FB312AAAC39E9BA8B11DC3E /* sample.mp4 */ = {isa = PBXFileReference; includeInIndex = 1; path = sample.mp4; sourceTree = "<group>"; };
 		93A62B922E6CCF2781A83223 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B517910F8715033504A3F9CC /* PlayerLab.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayerLab.swift; sourceTree = "<group>"; };
@@ -54,7 +54,7 @@
 			isa = PBXGroup;
 			children = (
 				5FB312AAAC39E9BA8B11DC3E /* sample.mp4 */,
-				2166929D134EA69EE27405B5 /* webview_ymusic.js */,
+				2166929D134EA69EE27405B5 /* webview_sparkmusic.js */,
 			);
 			name = Resources;
 			path = Resources;
@@ -151,7 +151,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4462DFF6C97CB496F8636536 /* sample.mp4 in Resources */,
-				3B45458081F68C421DF7C030 /* webview_ymusic.js in Resources */,
+				3B45458081F68C421DF7C030 /* webview_sparkmusic.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -209,7 +209,7 @@
 					"-framework",
 					Player,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ymusic.iosplayerlab;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sparkmusic.iosplayerlab;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -352,7 +352,7 @@
 					"-framework",
 					Player,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ymusic.iosplayerlab;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sparkmusic.iosplayerlab;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;

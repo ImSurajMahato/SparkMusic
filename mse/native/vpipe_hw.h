@@ -1,5 +1,5 @@
-#ifndef YMUSIC_VPIPE_HW_H
-#define YMUSIC_VPIPE_HW_H
+#ifndef SPARKMUSIC_VPIPE_HW_H
+#define SPARKMUSIC_VPIPE_HW_H
 
 /* A platform's hardware video decode for vpipe. */
 

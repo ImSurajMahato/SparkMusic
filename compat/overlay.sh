@@ -8,18 +8,18 @@ root=$(dirname "$here")
 checkout=$1
 bundles=$2
 
-test_dir="$checkout/dynamic-engine/src/jvmTest/kotlin/io/ymusic/dynamicengine/compat"
+test_dir="$checkout/dynamic-engine/src/jvmTest/kotlin/io/sparkmusic/dynamicengine/compat"
 mkdir -p "$test_dir"
 cp "$here/BundleCompatTest.kt" "$test_dir/"
-sed 's/^package io\.ymusic\.dynamicengine\.yt$/package io.ymusic.dynamicengine.compat/' \
-    "$root/dynamic-engine/src/commonTest/kotlin/io/ymusic/dynamicengine/yt/YtFixtures.kt" > "$test_dir/CompatFixtures.kt"
+sed 's/^package io\.sparkmusic\.dynamicengine\.yt$/package com.pearlspark.sparkmusic.dynamicengine.compat/' \
+    "$root/dynamic-engine/src/commonTest/kotlin/io/sparkmusic/dynamicengine/yt/YtFixtures.kt" > "$test_dir/CompatFixtures.kt"
 
 stage="$checkout/dynamic-engine/build/compat"
 mkdir -p "$stage"
 cp "$bundles/engine.js" "$bundles/player.js" "$stage/"
 {
-    sed -nE 's/^ymusic\.versionCode=([0-9]+).*/\1/p' "$checkout/gradle.properties"
-    # Tags before ymusic.versionCode kept one per platform.
+    sed -nE 's/^sparkmusic\.versionCode=([0-9]+).*/\1/p' "$checkout/gradle.properties"
+    # Tags before sparkmusic.versionCode kept one per platform.
     sed -nE 's/^[[:space:]]*versionCode = ([0-9]+).*/\1/p' "$checkout/androidApp/build.gradle.kts"
     sed -nE 's/^val desktopVersionCode = ([0-9]+).*/\1/p' "$checkout/desktopApp/build.gradle.kts"
     sed -nE 's/.*<key>CFBundleVersion<\/key><string>([0-9]+)<\/string>.*/\1/p' "$checkout/iosApp/iosApp/Info.plist"

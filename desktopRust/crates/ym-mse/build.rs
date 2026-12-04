@@ -1,4 +1,4 @@
-//! Builds YMusicV4's `:mse` C host (MSE over ffmpeg, the audio DAC, video decode + presenters)
+//! Builds SparkMusicV4's `:mse` C host (MSE over ffmpeg, the audio DAC, video decode + presenters)
 //! against the shared libav in `$FFMPEG_BUILD_DIR/out/<slug>`. Exports the lib dir as
 //! `DEP_MSEHOST_FFMPEG_LIB` so executables can add it as an rpath.
 
@@ -36,9 +36,9 @@ const APPLE_FRAMEWORKS: &[&str] = &[
 const LIBAV: &[&str] = &["avformat", "avcodec", "swscale", "swresample", "avutil"];
 
 fn main() {
-    println!("cargo:rerun-if-env-changed=YMUSIC_V4_DIR");
+    println!("cargo:rerun-if-env-changed=SPARKMUSIC_V4_DIR");
     println!("cargo:rerun-if-env-changed=FFMPEG_BUILD_DIR");
-    let v4 = PathBuf::from(std::env::var("YMUSIC_V4_DIR").expect("YMUSIC_V4_DIR (set in .cargo/config.toml)"));
+    let v4 = PathBuf::from(std::env::var("SPARKMUSIC_V4_DIR").expect("SPARKMUSIC_V4_DIR (set in .cargo/config.toml)"));
     let native = v4.join("mse/native");
     let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap();
     let target_arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap();

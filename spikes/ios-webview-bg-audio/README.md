@@ -2,7 +2,7 @@
 
 A standalone, scriptable iOS app that measures whether `<audio>` playing inside a
 **WKWebView keeps playing when the app is backgrounded**, across the known workarounds.
-Built for the YMusic V4 player question in
+Built for the SparkMusic V4 player question in
 [`docs/player/youtube-playback.md`](../../docs/player/youtube-playback.md#the-ios-background-audio-problem-the-central-risk):
 YouTube playback is WebView-only, so background audio through the WebView is
 make-or-break on iOS.
@@ -98,7 +98,7 @@ the logs).
    - **The in-background track change works**: `ended` → set `src` → `play()`
      succeeded while backgrounded/locked in every mode — page JS keeps running while
      its audio plays, and the follow-up `play()` needs no user gesture. This is the
-     "next track while pocketed" case YMusic needs.
+     "next track while pocketed" case SparkMusic needs.
    - **WKWebView auto-publishes Now Playing**: the lock screen showed a media widget
      titled from the page `<title>` in `plain` mode with zero `MPNowPlayingInfoCenter`
      code. The two-sources reconciliation problem in

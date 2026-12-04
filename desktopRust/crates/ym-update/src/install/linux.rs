@@ -10,7 +10,7 @@ const APT_GET: &str = "/usr/bin/apt-get";
 const DPKG_QUERY: &str = "/usr/bin/dpkg-query";
 const DPKG_LOCK_WAIT_S: u32 = 60;
 /// The JVM app's .deb (jpackage's lowercased packageName); the Rust .deb keeps it.
-const DEB_PACKAGE: &str = "ymusic";
+const DEB_PACKAGE: &str = "sparkmusic";
 
 /// Installs the .deb through apt behind a polkit password prompt, then relaunches.
 pub struct LinuxDebInstaller {

@@ -16,7 +16,7 @@ cross-compiles `iosArm64`).
 
 1. `open PlayerLab.xcodeproj`
 2. Target **PlayerLab** → **Signing & Capabilities** → pick your **Team** (Xcode auto-manages the
-   provisioning profile; change the bundle id if `com.ymusic.iosplayerlab` is taken).
+   provisioning profile; change the bundle id if `com.sparkmusic.iosplayerlab` is taken).
 3. Plug in the device, unlock it, tap **Trust**. Select it as the run destination.
 4. **Run** (⌘R). First launch: on the device, **Settings → General → VPN & Device Management** →
    trust your developer profile.

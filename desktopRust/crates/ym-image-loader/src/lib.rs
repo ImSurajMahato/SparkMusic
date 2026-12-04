@@ -1,4 +1,4 @@
-//! YMusicV4's `:image-loader`, tuned for YouTube thumbnails: requests keyed by image identity with
+//! SparkMusicV4's `:image-loader`, tuned for YouTube thumbnails: requests keyed by image identity with
 //! several sized sources, scaled decode (never a full-size image resident), a memory LRU of the UI's
 //! own bitmaps, the JVM app's disk caches (originals, scaled WebP copies, the variant index) in their
 //! on-disk formats, two newest-first gates, in-flight sharing and cancellation. With the `gpui`

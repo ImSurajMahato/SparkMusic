@@ -1,5 +1,5 @@
-#ifndef YMUSIC_MSE_HOST_H
-#define YMUSIC_MSE_HOST_H
+#ifndef SPARKMUSIC_MSE_HOST_H
+#define SPARKMUSIC_MSE_HOST_H
 
 #include <stddef.h>
 #include <stdint.h>

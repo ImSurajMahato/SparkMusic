@@ -1,7 +1,7 @@
 package kmpffmpeg.metadata
 
 /**
- * One elementary stream of a media file. Ported from YMusic-legacy. The numeric fields are nullable
+ * One elementary stream of a media file. Ported from SparkMusic-legacy. The numeric fields are nullable
  * because `ffmpeg -i`'s text dump omits them for some containers/codecs (e.g. a raw FLAC stream prints
  * no per-stream bitrate); a null means "ffmpeg didn't report it", not "zero".
  */

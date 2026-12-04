@@ -1,12 +1,12 @@
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 
-/** This checkout's own copy of the app data, `~/.ymusic-dev/<name>` at [root], made by `tools/dev-data.sh create`. */
+/** This checkout's own copy of the app data, `~/.sparkmusic-dev/<name>` at [root], made by `tools/dev-data.sh create`. */
 class DevWorkspace(val name: String, val root: String)
 
-/** The workspace named by the checkout's `.ymusic-dev-data`, or null when it has none. */
+/** The workspace named by the checkout's `.sparkmusic-dev-data`, or null when it has none. */
 fun Project.devWorkspace(): DevWorkspace? {
-    val dataFile = rootProject.layout.projectDirectory.file(".ymusic-dev-data")
+    val dataFile = rootProject.layout.projectDirectory.file(".sparkmusic-dev-data")
     val text = providers.fileContents(dataFile).asText.orNull ?: return null
     val fields = text.lines()
         .mapNotNull { line -> line.split('=', limit = 2).takeIf { it.size == 2 }?.let { (key, value) -> key.trim() to value.trim() } }

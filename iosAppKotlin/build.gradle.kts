@@ -4,7 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// The YMusic service the shell talks to: remote.config.url, or the local dev server with
+// The SparkMusic service the shell talks to: remote.config.url, or the local dev server with
 // -PuseLocalServerIp (buildSrc LocalIp.kt / UpdateSigning.kt — same rules as Android and desktop).
 val generateIosBuildConfig by tasks.registering {
     val url = remoteConfigUrl()
@@ -14,13 +14,13 @@ val generateIosBuildConfig by tasks.registering {
     inputs.property("localIp", localIp)
     outputs.dir(outDir)
     doLast {
-        val file = outDir.get().asFile.resolve("io/ymusic/ios/BuildConfig.kt")
+        val file = outDir.get().asFile.resolve("io/sparkmusic/ios/BuildConfig.kt")
         file.parentFile.mkdirs()
         file.writeText(
             """
-            package io.ymusic.ios
+            package com.pearlspark.sparkmusic.ios
 
-            // Base url of the YMusic service. Empty = no request, compiled-in defaults.
+            // Base url of the SparkMusic service. Empty = no request, compiled-in defaults.
             internal const val REMOTE_CONFIG_URL = "$url"
 
             // local.server.ip with -PuseLocalServerIp ("" otherwise).
@@ -33,19 +33,19 @@ val generateIosBuildConfig by tasks.registering {
 /**
  * The iOS product shell over :commonUi — the composition-root peer of :androidApp / :desktopApp.
  * Builds the AppGraph (engine manager, player facade, cookie jar, settings) and produces the
- * `YMusicApp` framework the Xcode project embeds; `MainViewController()` is the Swift entry point.
+ * `SparkMusicApp` framework the Xcode project embeds; `MainViewController()` is the Swift entry point.
  */
 kotlin {
     withComposeIosTargets {
         binaries.framework {
-            baseName = "YMusicApp"
+            baseName = "SparkMusicApp"
             isStatic = false
             // Escape hatch for Xcode < 26 only (the Xcode build phase passes it there): Compose MP 1.11.1's
             // ui-uikit references the iOS 26 UIViewLayoutRegion, absent from older SDKs. It hides every
             // other undefined symbol too, so a missing library becomes a launch crash.
             if (providers.gradleProperty("iosAllowUndefined").orNull == "true") {
                 logger.warn(
-                    "w: -PiosAllowUndefined=true: YMusicApp links with -undefined dynamic_lookup; a missing " +
+                    "w: -PiosAllowUndefined=true: SparkMusicApp links with -undefined dynamic_lookup; a missing " +
                         "symbol crashes at runtime instead of failing the link. Only for Xcode < 26.",
                 )
                 linkerOpts("-undefined", "dynamic_lookup")

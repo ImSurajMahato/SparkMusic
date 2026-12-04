@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Workspace data dirs: each checkout (main or worktree) runs the desktop dev builds on its own copy of
-# the release app's ~/.ymusic, so several branches run side by side without sharing data or sign-in.
+# the release app's ~/.sparkmusic, so several branches run side by side without sharing data or sign-in.
 #
-#   tools/dev-data.sh create            give this checkout its data dir, copied from ~/.ymusic
+#   tools/dev-data.sh create            give this checkout its data dir, copied from ~/.sparkmusic
 #   tools/dev-data.sh remove [--keep-data]
 #                                       forget this checkout's data dir and delete it (unless --keep-data)
 #   tools/dev-data.sh release <checkout> <dir> [--keep-data]
@@ -11,28 +11,28 @@
 #   tools/dev-data.sh list              show the data dirs and their checkouts
 #   tools/dev-data.sh prune [-y]        delete the data dirs whose checkout is gone, after confirmation
 #
-# A checkout's dir is ~/.ymusic-dev/<name>/, <name> being the checkout's folder name (with a -2, -3, …
+# A checkout's dir is ~/.sparkmusic-dev/<name>/, <name> being the checkout's folder name (with a -2, -3, …
 # suffix when another checkout holds it): `owner` holds the checkout's absolute path, `jvm/` is the
-# Kotlin app's data dir and `rust/` the Rust app's. The checkout's gitignored `.ymusic-dev-data` holds
+# Kotlin app's data dir and `rust/` the Rust app's. The checkout's gitignored `.sparkmusic-dev-data` holds
 # `name=<name>` and `root=<dir>` lines; the Gradle run task and the Rust app read it.
 #
-# Both copies are made once, read only on ~/.ymusic, of everything but the instance lock/port, the logs,
+# Both copies are made once, read only on ~/.sparkmusic, of everything but the instance lock/port, the logs,
 # update downloads, the download work dir and the caches that refill themselves (SKIPPED below). Every
 # SQLite database is copied with sqlite3 .backup from a read-only connection, a consistent snapshot even
 # while the release app writes (on macOS it takes no instance lock, so whether it runs cannot be told),
 # then must pass integrity_check. In app.db the per-install telemetry/update rows and the download
 # location are dropped, and a cookie jar sealed under the OS user's key gets that key as its secret row
 # cookie-key.bin (where both dev apps keep it): read from the macOS Keychain or the Linux Secret
-# Service (service io.ymusic.desktop, account cookie-key), never written back.
+# Service (service com.pearlspark.sparkmusic.desktop, account cookie-key), never written back.
 #
 # The library is copied as is: its rows still name the real files, so deleting or renaming a track in
 # a workspace deletes or renames the real one.
 set -euo pipefail
 
-DATA_ROOT="$HOME/.ymusic-dev"
-RELEASE_DIR="$HOME/.ymusic"
-DATA_FILE_NAME=.ymusic-dev-data
-KEY_SERVICE=io.ymusic.desktop
+DATA_ROOT="$HOME/.sparkmusic-dev"
+RELEASE_DIR="$HOME/.sparkmusic"
+DATA_FILE_NAME=.sparkmusic-dev-data
+KEY_SERVICE=com.pearlspark.sparkmusic.desktop
 RELEASE_KEY_ACCOUNT=cookie-key
 FALLBACK_KEY_ROW=cookie-key.bin
 COOKIE_JAR_ROW=api-cookies.json
@@ -111,7 +111,7 @@ remove_desktop_entries() {
     local tag apps file
     tag=$(fnv1a32_hex "$1")
     apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
-    for file in "$apps/io.ymusic.desktop.dev$tag.desktop" "$apps/io.ymusic.YMusic.dev$tag.desktop"; do
+    for file in "$apps/com.pearlspark.sparkmusic.desktop.dev$tag.desktop" "$apps/com.pearlspark.sparkmusic.SparkMusic.dev$tag.desktop"; do
         if [ -e "$file" ] || [ -L "$file" ]; then
             rm -f "$file"
             echo "  deleted $file"
@@ -125,7 +125,7 @@ release_key_hex() {
     case "$(uname -s)" in
         Darwin)
             local out
-            echo "  macOS may ask to let 'security' read the YMusic sign-in key: click Allow, NOT Always Allow (that adds 'security' to the key's access list for good, so any process could then read the key through it)" >&2
+            echo "  macOS may ask to let 'security' read the SparkMusic sign-in key: click Allow, NOT Always Allow (that adds 'security' to the key's access list for good, so any process could then read the key through it)" >&2
             local keychain=()
             if [ -n "$KEYCHAIN" ]; then keychain=("$KEYCHAIN"); fi
             out=$(security find-generic-password -s "$KEY_SERVICE" -a "$RELEASE_KEY_ACCOUNT" -w ${keychain[@]+"${keychain[@]}"} 2>/dev/null) || return 0
@@ -253,7 +253,7 @@ prepare_app_db() {
             echo "  the release sign-in key is unreadable: the copy starts signed out"
         fi
     elif [ -z "$seal" ]; then
-        echo "  ~/.ymusic is signed out"
+        echo "  ~/.sparkmusic is signed out"
     else
         echo "  the sign-in is password-protected: it asks for the same password"
     fi

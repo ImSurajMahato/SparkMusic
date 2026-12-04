@@ -3,7 +3,7 @@ package kmpffmpeg.metadata
 import kmpcommon.uri.Uri
 
 /**
- * The full metadata of one media file: its container plus every stream. Ported from YMusic-legacy;
+ * The full metadata of one media file: its container plus every stream. Ported from SparkMusic-legacy;
  * the Android `android.net.Uri` field is replaced by the multiplatform [kmpcommon.uri.Uri]. [uri] is
  * the logical source this was probed from (e.g. `file:/music/song.flac` or a `ymix:` URL).
  */

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="desktopApp/ymusic.png" alt="Spark Music logo" width="112" height="112">
+  <img src="desktopApp/sparkmusic.png" alt="Spark Music logo" width="112" height="112">
 </p>
 
 <h1 align="center">Spark Music</h1>
@@ -59,7 +59,7 @@ The desktop app also needs **Rust** and a few system libraries: [`desktopRust/RE
 ./gradlew :androidApp:installDebug   # Android, on a connected device
 # Desktop: build the engine bundles once, then run the Rust app
 ./gradlew :engine-js:closureJs :engine-js:closurePlayerJs
-cd desktopRust && cargo run -p ymusic
+cd desktopRust && cargo run -p sparkmusic
 ```
 
 `./gradlew :desktopApp:run` starts the JVM desktop shell, a development tool for trying the shared Compose UI

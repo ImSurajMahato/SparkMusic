@@ -22,7 +22,7 @@ session=$XDG_RUNTIME_DIR/ssign/session.json
 api=https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN
 run_url=${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}
 
-ssign() { "$SSIGN" --name YMusic --url https://ymusic.io "$@"; }
+ssign() { "$SSIGN" --name SparkMusic --url https://sparkmusic.io "$@"; }
 
 # ssign drops its cache 2 minutes before expires_at; the margin covers one Inno Setup compile.
 session_fresh() {
@@ -60,7 +60,7 @@ read_code() {
     return 1
 }
 
-prompt="YMusic ${SIGN_LABEL:-a build}: reply with your SimplySign code to sign the Windows build.
+prompt="SparkMusic ${SIGN_LABEL:-a build}: reply with your SimplySign code to sign the Windows build.
 $run_url"
 for ((attempt = 1; attempt <= max_codes; attempt++)); do
     session_fresh && break

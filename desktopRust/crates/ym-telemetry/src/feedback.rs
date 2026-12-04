@@ -12,7 +12,7 @@ use sentry::{Client, ClientOptions, Scope, Transport, TransportFactory, Transpor
 
 use crate::{DEVICE_ID_TAG, REPORT_TYPE_TAG, TelemetryConfig};
 
-const LOG_NAME: &str = "ymusic-log.txt.gz";
+const LOG_NAME: &str = "sparkmusic-log.txt.gz";
 const FLUSH_TIMEOUT: Duration = Duration::from_secs(30);
 
 pub struct FeedbackReport {

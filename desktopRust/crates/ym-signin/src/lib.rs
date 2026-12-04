@@ -1,5 +1,5 @@
 //! Signing in without a browser engine: session cookies arrive from the phone app (an encrypted
-//! one-shot handoff through the YMusic service, started by a QR the desktop shows) or from a paste
+//! one-shot handoff through the SparkMusic service, started by a QR the desktop shows) or from a paste
 //! (a browser's Copy as cURL, a Cookie header, or a cookie export), and are kept sealed at rest.
 
 #[cfg(windows)]

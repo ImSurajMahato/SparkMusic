@@ -515,7 +515,7 @@ impl UpdateService {
         for entry in entries.filter_map(Result::ok) {
             let name = entry.file_name().to_string_lossy().into_owned();
             let version_code = name
-                .strip_prefix("YMusic-")
+                .strip_prefix("SparkMusic-")
                 .and_then(|rest| rest.split(['.', '-']).next())
                 .and_then(|code| code.parse::<i32>().ok());
             if version_code.is_none_or(|code| code <= self.config.current_version_code) {
@@ -529,14 +529,14 @@ impl UpdateService {
     fn part_file(&self, update: &AppUpdate) -> PathBuf {
         let hash: String = update.sha256.chars().take(16).collect();
         self.config.download_dir.join(format!(
-            "YMusic-{}-{hash}.{}.part",
+            "SparkMusic-{}-{hash}.{}.part",
             update.version_code,
             self.config.installer.extension()
         ))
     }
 
     fn installer_file(&self, update: &AppUpdate) -> PathBuf {
-        self.config.download_dir.join(format!("YMusic-{}.{}", update.version_code, self.config.installer.extension()))
+        self.config.download_dir.join(format!("SparkMusic-{}.{}", update.version_code, self.config.installer.extension()))
     }
 
     /// `update`'s installer when it is already downloaded and matches the signed hash. Blocking.

@@ -59,7 +59,7 @@ fun requireFfmpeg(targetName: String, prefix: File) {
     throw GradleException(
         "$targetName: no ffmpeg at $prefix (needs $avcodec and include/). The MSE host links it; " +
             "there is no fallback. Build it in the ffmpeg-build checkout next to this repo " +
-            "(github.com/ymusic-io/ffmpeg-build), $build",
+            "(github.com/ImSurajMahato/ffmpeg-build), $build",
     )
 }
 
@@ -170,7 +170,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.mse"
+        namespace = "com.pearlspark.sparkmusic.mse"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
@@ -340,7 +340,7 @@ val stageAndroidJni by tasks.registering {
     doLast {
         val ndk = ndkDir ?: error("Android NDK not found (set ANDROID_HOME with an installed NDK)")
         val toolchain = File(ndk, "build/cmake/android.toolchain.cmake")
-        val root = ffmpegBuildDir ?: error("ffmpeg-build not found next to YMusicV4-mse")
+        val root = ffmpegBuildDir ?: error("ffmpeg-build not found next to SparkMusicV4-mse")
         val sharedMissing = mseAndroidAbis.filter { abi ->
             val prefix = File(root, "out/android-$abi")
             prefix.resolve("include").isDirectory &&

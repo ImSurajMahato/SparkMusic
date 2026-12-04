@@ -1,5 +1,5 @@
-//! UI strings, generated from YMusicV4's compose-resources so both apps share one translation set.
-//! Never hardcode UI text: add the string to every `values*/strings.xml` in YMusicV4.
+//! UI strings, generated from SparkMusicV4's compose-resources so both apps share one translation set.
+//! Never hardcode UI text: add the string to every `values*/strings.xml` in SparkMusicV4.
 
 use std::fmt::Display;
 use std::sync::OnceLock;

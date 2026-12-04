@@ -12,7 +12,7 @@ plugins {
 sqldelight {
     databases {
         create("DownloadDatabase") {
-            packageName.set("io.ymusic.download.db")
+            packageName.set("com.pearlspark.sparkmusic.download.db")
         }
     }
 }
@@ -23,7 +23,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.download"
+        namespace = "com.pearlspark.sparkmusic.download"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

@@ -12,7 +12,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 /**
- * Per-module `internal const val DEBUG_BUILD`, baked from `-Pymusic.debugLogs` (default true);
+ * Per-module `internal const val DEBUG_BUILD`, baked from `-Psparkmusic.debugLogs` (default true);
  * a production build ([isProductionBuild]) forces it false — it never reports as a debug one.
  * Emitted into that module's own root package (longest common prefix of its source packages).
  * Android app modules keep `BuildConfig.DEBUG` — this is not generated there.
@@ -50,7 +50,7 @@ abstract class GenerateDebugBuildFlag : DefaultTask() {
             """
             |package $pkg
             |
-            |/** Baked at build time from -Pymusic.debugLogs (default true; false under -Pproduction). */
+            |/** Baked at build time from -Psparkmusic.debugLogs (default true; false under -Pproduction). */
             |internal const val DEBUG_BUILD: Boolean = ${debugBuild.get()}
             |
             """.trimMargin(),
@@ -63,7 +63,7 @@ private fun Project.debugBuildFlagTask(packageName: String): TaskProvider<Genera
     if (existing != null) return tasks.named("generateDebugBuildFlag", GenerateDebugBuildFlag::class.java)
 
     val production = isProductionBuild()
-    val debugBuild = providers.gradleProperty("ymusic.debugLogs").map(String::toBoolean).orElse(true)
+    val debugBuild = providers.gradleProperty("sparkmusic.debugLogs").map(String::toBoolean).orElse(true)
         .map { it && !production }
     return tasks.register<GenerateDebugBuildFlag>("generateDebugBuildFlag") {
         this.debugBuild.set(debugBuild)

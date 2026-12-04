@@ -1,5 +1,5 @@
-#ifndef YMUSIC_QJS_MSE_VT_H
-#define YMUSIC_QJS_MSE_VT_H
+#ifndef SPARKMUSIC_QJS_MSE_VT_H
+#define SPARKMUSIC_QJS_MSE_VT_H
 
 #include <stddef.h>
 #include <stdint.h>

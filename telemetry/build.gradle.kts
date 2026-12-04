@@ -13,7 +13,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.telemetry"
+        namespace = "com.pearlspark.sparkmusic.telemetry"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

@@ -24,7 +24,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.player"
+        namespace = "com.pearlspark.sparkmusic.player"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

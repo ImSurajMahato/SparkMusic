@@ -8,7 +8,7 @@ plugins {
 }
 
 compose.resources {
-    packageOfResClass = "io.ymusic.ui.resources"
+    packageOfResClass = "com.pearlspark.sparkmusic.ui.resources"
     // The shells reuse the brand assets (desktop window icon).
     publicResClass = true
 }
@@ -19,7 +19,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.ui"
+        namespace = "com.pearlspark.sparkmusic.ui"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

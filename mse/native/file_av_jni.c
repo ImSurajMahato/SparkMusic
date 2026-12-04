@@ -84,7 +84,7 @@ static void drop_sink(JNIEnv *env, JniSink *s)
 }
 
 JNIEXPORT jlong JNICALL
-Java_io_ymusic_mse_FileAvNative_create(JNIEnv *env, jclass cls)
+Java_io_sparkmusic_mse_FileAvNative_create(JNIEnv *env, jclass cls)
 {
     (void)env;
     (void)cls;
@@ -92,7 +92,7 @@ Java_io_ymusic_mse_FileAvNative_create(JNIEnv *env, jclass cls)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_destroy(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_destroy(JNIEnv *env, jclass cls, jlong handle)
 {
     FileAv *p = (FileAv *)(intptr_t)handle;
     JniSink *s;
@@ -106,7 +106,7 @@ Java_io_ymusic_mse_FileAvNative_destroy(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT jint JNICALL
-Java_io_ymusic_mse_FileAvNative_open(JNIEnv *env, jclass cls, jlong handle, jstring path)
+Java_io_sparkmusic_mse_FileAvNative_open(JNIEnv *env, jclass cls, jlong handle, jstring path)
 {
     FileAv *p = (FileAv *)(intptr_t)handle;
     const char *c;
@@ -123,7 +123,7 @@ Java_io_ymusic_mse_FileAvNative_open(JNIEnv *env, jclass cls, jlong handle, jstr
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_close(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_close(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -131,7 +131,7 @@ Java_io_ymusic_mse_FileAvNative_close(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_play(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_play(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -139,7 +139,7 @@ Java_io_ymusic_mse_FileAvNative_play(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_pause(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_pause(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -147,7 +147,7 @@ Java_io_ymusic_mse_FileAvNative_pause(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_seek(JNIEnv *env, jclass cls, jlong handle, jdouble seconds)
+Java_io_sparkmusic_mse_FileAvNative_seek(JNIEnv *env, jclass cls, jlong handle, jdouble seconds)
 {
     (void)env;
     (void)cls;
@@ -155,7 +155,7 @@ Java_io_ymusic_mse_FileAvNative_seek(JNIEnv *env, jclass cls, jlong handle, jdou
 }
 
 JNIEXPORT jint JNICALL
-Java_io_ymusic_mse_FileAvNative_step(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_step(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -163,7 +163,7 @@ Java_io_ymusic_mse_FileAvNative_step(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setSpeed(JNIEnv *env, jclass cls, jlong handle, jdouble speed)
+Java_io_sparkmusic_mse_FileAvNative_setSpeed(JNIEnv *env, jclass cls, jlong handle, jdouble speed)
 {
     (void)env;
     (void)cls;
@@ -171,7 +171,7 @@ Java_io_ymusic_mse_FileAvNative_setSpeed(JNIEnv *env, jclass cls, jlong handle, 
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setVolume(JNIEnv *env, jclass cls, jlong handle, jdouble vol)
+Java_io_sparkmusic_mse_FileAvNative_setVolume(JNIEnv *env, jclass cls, jlong handle, jdouble vol)
 {
     (void)env;
     (void)cls;
@@ -179,7 +179,7 @@ Java_io_ymusic_mse_FileAvNative_setVolume(JNIEnv *env, jclass cls, jlong handle,
 }
 
 JNIEXPORT jint JNICALL
-Java_io_ymusic_mse_FileAvNative_pcmLevels(JNIEnv *env, jclass cls, jlong handle, jfloatArray out)
+Java_io_sparkmusic_mse_FileAvNative_pcmLevels(JNIEnv *env, jclass cls, jlong handle, jfloatArray out)
 {
     float tmp[64];
     jsize n;
@@ -197,7 +197,7 @@ Java_io_ymusic_mse_FileAvNative_pcmLevels(JNIEnv *env, jclass cls, jlong handle,
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setPitch(JNIEnv *env, jclass cls, jlong handle, jdouble pitch)
+Java_io_sparkmusic_mse_FileAvNative_setPitch(JNIEnv *env, jclass cls, jlong handle, jdouble pitch)
 {
     (void)env;
     (void)cls;
@@ -205,7 +205,7 @@ Java_io_ymusic_mse_FileAvNative_setPitch(JNIEnv *env, jclass cls, jlong handle, 
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setEq(JNIEnv *env, jclass cls, jlong handle, jfloatArray bands)
+Java_io_sparkmusic_mse_FileAvNative_setEq(JNIEnv *env, jclass cls, jlong handle, jfloatArray bands)
 {
     float tmp[10];
     jsize n;
@@ -221,7 +221,7 @@ Java_io_ymusic_mse_FileAvNative_setEq(JNIEnv *env, jclass cls, jlong handle, jfl
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setBass(JNIEnv *env, jclass cls, jlong handle, jfloat db)
+Java_io_sparkmusic_mse_FileAvNative_setBass(JNIEnv *env, jclass cls, jlong handle, jfloat db)
 {
     (void)env;
     (void)cls;
@@ -229,7 +229,7 @@ Java_io_ymusic_mse_FileAvNative_setBass(JNIEnv *env, jclass cls, jlong handle, j
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setVirtualizer(JNIEnv *env, jclass cls, jlong handle, jfloat width)
+Java_io_sparkmusic_mse_FileAvNative_setVirtualizer(JNIEnv *env, jclass cls, jlong handle, jfloat width)
 {
     (void)env;
     (void)cls;
@@ -237,7 +237,7 @@ Java_io_ymusic_mse_FileAvNative_setVirtualizer(JNIEnv *env, jclass cls, jlong ha
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setPreamp(JNIEnv *env, jclass cls, jlong handle, jfloat db)
+Java_io_sparkmusic_mse_FileAvNative_setPreamp(JNIEnv *env, jclass cls, jlong handle, jfloat db)
 {
     (void)env;
     (void)cls;
@@ -245,7 +245,7 @@ Java_io_ymusic_mse_FileAvNative_setPreamp(JNIEnv *env, jclass cls, jlong handle,
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setAudioIndex(JNIEnv *env, jclass cls, jlong handle, jint index)
+Java_io_sparkmusic_mse_FileAvNative_setAudioIndex(JNIEnv *env, jclass cls, jlong handle, jint index)
 {
     (void)env;
     (void)cls;
@@ -253,7 +253,7 @@ Java_io_ymusic_mse_FileAvNative_setAudioIndex(JNIEnv *env, jclass cls, jlong han
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setSubtitleIndex(JNIEnv *env, jclass cls, jlong handle, jint index)
+Java_io_sparkmusic_mse_FileAvNative_setSubtitleIndex(JNIEnv *env, jclass cls, jlong handle, jint index)
 {
     (void)env;
     (void)cls;
@@ -289,7 +289,7 @@ static void dump_cue(void *user, int id, double start, double end, const char *t
 }
 
 JNIEXPORT jobjectArray JNICALL
-Java_io_ymusic_mse_FileAvNative_dumpCaptions(JNIEnv *env, jclass cls, jlong handle, jint index)
+Java_io_sparkmusic_mse_FileAvNative_dumpCaptions(JNIEnv *env, jclass cls, jlong handle, jint index)
 {
     DumpAcc acc = {0};
     jobjectArray arr;
@@ -310,7 +310,7 @@ Java_io_ymusic_mse_FileAvNative_dumpCaptions(JNIEnv *env, jclass cls, jlong hand
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setVideoEnabled(JNIEnv *env, jclass cls, jlong handle, jboolean on)
+Java_io_sparkmusic_mse_FileAvNative_setVideoEnabled(JNIEnv *env, jclass cls, jlong handle, jboolean on)
 {
     (void)env;
     (void)cls;
@@ -318,7 +318,7 @@ Java_io_ymusic_mse_FileAvNative_setVideoEnabled(JNIEnv *env, jclass cls, jlong h
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_bindPresenter(JNIEnv *env, jclass cls, jlong handle, jlong presenter)
+Java_io_sparkmusic_mse_FileAvNative_bindPresenter(JNIEnv *env, jclass cls, jlong handle, jlong presenter)
 {
     (void)env;
     (void)cls;
@@ -326,7 +326,7 @@ Java_io_ymusic_mse_FileAvNative_bindPresenter(JNIEnv *env, jclass cls, jlong han
 }
 
 JNIEXPORT jint JNICALL
-Java_io_ymusic_mse_FileAvNative_frames(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_frames(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -334,7 +334,7 @@ Java_io_ymusic_mse_FileAvNative_frames(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_orderWindowBelow(JNIEnv *env, jclass cls, jobject below, jobject above)
+Java_io_sparkmusic_mse_FileAvNative_orderWindowBelow(JNIEnv *env, jclass cls, jobject below, jobject above)
 {
     (void)cls;
 #ifdef __APPLE__
@@ -347,7 +347,7 @@ Java_io_ymusic_mse_FileAvNative_orderWindowBelow(JNIEnv *env, jclass cls, jobjec
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_prepareFullscreen(JNIEnv *env, jclass cls, jobject primary)
+Java_io_sparkmusic_mse_FileAvNative_prepareFullscreen(JNIEnv *env, jclass cls, jobject primary)
 {
     (void)cls;
 #ifdef __APPLE__
@@ -359,7 +359,7 @@ Java_io_ymusic_mse_FileAvNative_prepareFullscreen(JNIEnv *env, jclass cls, jobje
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_toggleFullScreen(JNIEnv *env, jclass cls, jobject primary)
+Java_io_sparkmusic_mse_FileAvNative_toggleFullScreen(JNIEnv *env, jclass cls, jobject primary)
 {
     (void)cls;
 #ifdef __APPLE__
@@ -371,7 +371,7 @@ Java_io_ymusic_mse_FileAvNative_toggleFullScreen(JNIEnv *env, jclass cls, jobjec
 }
 
 JNIEXPORT jdouble JNICALL
-Java_io_ymusic_mse_FileAvNative_duration(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_duration(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -379,7 +379,7 @@ Java_io_ymusic_mse_FileAvNative_duration(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT jdouble JNICALL
-Java_io_ymusic_mse_FileAvNative_position(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_position(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -387,7 +387,7 @@ Java_io_ymusic_mse_FileAvNative_position(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT jboolean JNICALL
-Java_io_ymusic_mse_FileAvNative_ended(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_ended(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -395,7 +395,7 @@ Java_io_ymusic_mse_FileAvNative_ended(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT jboolean JNICALL
-Java_io_ymusic_mse_FileAvNative_videoSize(JNIEnv *env, jclass cls, jlong handle, jintArray outWh)
+Java_io_sparkmusic_mse_FileAvNative_videoSize(JNIEnv *env, jclass cls, jlong handle, jintArray outWh)
 {
     int w = 0, h = 0, ok;
     jint wh[2];
@@ -408,7 +408,7 @@ Java_io_ymusic_mse_FileAvNative_videoSize(JNIEnv *env, jclass cls, jlong handle,
 }
 
 JNIEXPORT jstring JNICALL
-Java_io_ymusic_mse_FileAvNative_lastError(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_lastError(JNIEnv *env, jclass cls, jlong handle)
 {
     const char *e = file_av_last_error((FileAv *)(intptr_t)handle);
     (void)cls;
@@ -416,7 +416,7 @@ Java_io_ymusic_mse_FileAvNative_lastError(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT jobjectArray JNICALL
-Java_io_ymusic_mse_FileAvNative_streams(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_FileAvNative_streams(JNIEnv *env, jclass cls, jlong handle)
 {
     FileAv *p = (FileAv *)(intptr_t)handle;
     int n, i;
@@ -440,7 +440,7 @@ Java_io_ymusic_mse_FileAvNative_streams(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_FileAvNative_setSink(JNIEnv *env, jclass cls, jlong handle, jobject sink)
+Java_io_sparkmusic_mse_FileAvNative_setSink(JNIEnv *env, jclass cls, jlong handle, jobject sink)
 {
     FileAv *p = (FileAv *)(intptr_t)handle;
     JniSink *s;
@@ -465,7 +465,7 @@ Java_io_ymusic_mse_FileAvNative_setSink(JNIEnv *env, jclass cls, jlong handle, j
     if (!s->onCaption && (*env)->ExceptionCheck(env))
         (*env)->ExceptionClear(env);
     if (!s->onCaption) {
-        jclass iface = (*env)->FindClass(env, "io/ymusic/mse/FileAvSink");
+        jclass iface = (*env)->FindClass(env, "io/sparkmusic/mse/FileAvSink");
         if (iface) {
             s->onCaption = (*env)->GetMethodID(env, iface, "onCaption", "(IDDLjava/lang/String;)V");
             (*env)->DeleteLocalRef(env, iface);

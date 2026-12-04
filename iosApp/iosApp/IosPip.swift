@@ -2,7 +2,7 @@ import AVFoundation
 import AVKit
 import CoreMedia
 import UIKit
-import YMusicApp
+import SparkMusicApp
 
 /// Picture-in-picture over the MSE [AVSampleBufferDisplayLayer].
 final class IosPip: NSObject, AVPictureInPictureControllerDelegate, AVPictureInPictureSampleBufferPlaybackDelegate {

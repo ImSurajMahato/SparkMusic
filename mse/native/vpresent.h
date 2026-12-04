@@ -1,5 +1,5 @@
-#ifndef YMUSIC_VPRESENT_H
-#define YMUSIC_VPRESENT_H
+#ifndef SPARKMUSIC_VPRESENT_H
+#define SPARKMUSIC_VPRESENT_H
 
 /*
  * Video presenter: where decoded pictures go for one surface. Engines show frames under a bind

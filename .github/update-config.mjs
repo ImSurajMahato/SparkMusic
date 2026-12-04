@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds the update part of the server's App config (`releases`, `engineJs`, `playerJs` — shape:
-// ymusic-server src/appConfig.ts) for the files of one GitHub release, ready to paste into the dashboard.
+// sparkmusic-server src/appConfig.ts) for the files of one GitHub release, ready to paste into the dashboard.
 //
-//   node update-config.mjs <release dir> <owner/repo> <tag> <YMusicV4 checkout> [notes dir]
+//   node update-config.mjs <release dir> <owner/repo> <tag> <SparkMusicV4 checkout> [notes dir]
 //
 // The notes dir holds one update-dialog text per platform family: notes-android.txt, notes-macos.txt,
 // notes-windows.txt, notes-linux.txt (a missing file = no notes for that family).
@@ -18,7 +18,7 @@ import { join } from 'node:path'
 
 const [dir, repo, tag, root, notesDir] = process.argv.slice(2)
 if (!dir || !repo || !tag || !root) {
-  console.error('usage: update-config.mjs <release dir> <owner/repo> <tag> <YMusicV4 checkout> [notes dir]')
+  console.error('usage: update-config.mjs <release dir> <owner/repo> <tag> <SparkMusicV4 checkout> [notes dir]')
   process.exit(2)
 }
 
@@ -32,8 +32,8 @@ const match = (path, regex, what) => {
   return found[1]
 }
 
-const versionName = match('gradle.properties', /^ymusic\.versionName=(.+)$/m, 'ymusic.versionName').trim()
-const versionCode = Number(match('gradle.properties', /^ymusic\.versionCode=(\d+)\s*$/m, 'ymusic.versionCode'))
+const versionName = match('gradle.properties', /^sparkmusic\.versionName=(.+)$/m, 'sparkmusic.versionName').trim()
+const versionCode = Number(match('gradle.properties', /^sparkmusic\.versionCode=(\d+)\s*$/m, 'sparkmusic.versionCode'))
 const engineVersion = Number(match('buildSrc/src/main/kotlin/Dependencies.kt', /const val engineJsVersion = (\d+)L/, 'engineJsVersion'))
 const playerVersion = Number(match('buildSrc/src/main/kotlin/Dependencies.kt', /const val playerJsVersion = (\d+)L/, 'playerJsVersion'))
 
@@ -112,7 +112,7 @@ const releasePage = `https://github.com/${repo}/releases/tag/${tag}`
 
 const releases = {}
 for (const { platform, file, versionCode } of INSTALLERS) {
-  const assetName = `YMusic-${versionName}-${file}`
+  const assetName = `SparkMusic-${versionName}-${file}`
   const path = join(dir, assetName)
   const sha256 = await sha256Of(path)
   releases[platform] = {

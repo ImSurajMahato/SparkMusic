@@ -11,7 +11,7 @@ plugins {
 sqldelight {
     databases {
         create("LogDatabase") {
-            packageName.set("io.ymusic.logstore.db")
+            packageName.set("com.pearlspark.sparkmusic.logstore.db")
         }
     }
 }
@@ -22,7 +22,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.logstore"
+        namespace = "com.pearlspark.sparkmusic.logstore"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

@@ -49,7 +49,7 @@
             <action android:name="android.intent.action.OPEN_DOCUMENT_TREE" />
         </intent>
         <intent>
-            <action android:name="io.ymusic.android.saf.action.PICK_FOLDER" />
+            <action android:name="com.pearlspark.sparkmusic.android.saf.action.PICK_FOLDER" />
         </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
@@ -65,7 +65,7 @@
     </queries>
 
     <application
-        android:name=".YMusicApplication"
+        android:name=".SparkMusicApplication"
         android:allowBackup="true"
         android:largeHeap="true"
         android:requestLegacyExternalStorage="true"
@@ -75,14 +75,14 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.YMusicV4">
+        android:theme="@style/Theme.SparkMusicV4">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:supportsPictureInPicture="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|density|uiMode"
-            android:theme="@style/Theme.YMusicV4">
+            android:theme="@style/Theme.SparkMusicV4">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -94,7 +94,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="ymusic" />
+                <data android:scheme="sparkmusic" />
             </intent-filter>
 
             <intent-filter>
@@ -118,14 +118,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Gemini / Assistant "play X on YMusic" on the phone; see VoiceSearchActivity. -->
+        <!-- Gemini / Assistant "play X on SparkMusic" on the phone; see VoiceSearchActivity. -->
         <activity
             android:name=".VoiceSearchActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.YMusicV4.Share">
+            android:theme="@style/Theme.SparkMusicV4.Share">
             <intent-filter>
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -133,14 +133,14 @@
         </activity>
 
         <!-- Share targets (a link shared from YouTube): one per action, like legacy; see ShareActivity. Its own
-             empty affinity: never part of (or the root of) YMusic's task, or a repeat share only raises it. -->
+             empty affinity: never part of (or the root of) SparkMusic's task, or a repeat share only raises it. -->
         <activity
             android:name=".ShareActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.YMusicV4.Share" />
+            android:theme="@style/Theme.SparkMusicV4.Share" />
 
         <activity-alias
             android:name=".SharePlay"
@@ -193,7 +193,7 @@
         <activity
             android:name=".QrScanActivity"
             android:exported="false"
-            android:theme="@style/Theme.YMusicV4" />
+            android:theme="@style/Theme.SparkMusicV4" />
 
         <!-- Queue/browse artwork for Android Auto & co: exported because the car host holds no
              permission of ours; openFile validates every target (see ArtworkProvider). -->

@@ -16,7 +16,7 @@ plugins {
 sqldelight {
     databases {
         create("AppDatabase") {
-            packageName.set("io.ymusic.desktop.db")
+            packageName.set("com.pearlspark.sparkmusic.desktop.db")
             srcDirs.setFrom("src/jvmMain/sqldelight")
         }
     }
@@ -24,7 +24,7 @@ sqldelight {
 
 compose.resources {
     // Desktop-only assets (the dock tile); shared brand assets stay in :commonUi.
-    packageOfResClass = "io.ymusic.desktop.resources"
+    packageOfResClass = "com.pearlspark.sparkmusic.desktop.resources"
 }
 
 val desktopVersion = appVersionName()
@@ -35,7 +35,7 @@ version = desktopVersion
 /** The first candidate JDK that carries jpackage — the marker for "full JDK, not a JBR/JRE". */
 val fullJdkHome: String? = run {
     val candidates = listOfNotNull(
-        providers.gradleProperty("ymusic.jdkHome").orNull,
+        providers.gradleProperty("sparkmusic.jdkHome").orNull,
         System.getenv("JAVA_HOME"),
         System.getProperty("java.home"),
         // macOS keeps its installs out of JAVA_HOME's reach; ask the OS for a 17+ one.
@@ -52,16 +52,16 @@ val fullJdkHome: String? = run {
 // event traces back to git history without a source-context upload.
 // The key app updates must be signed with, from the environment/local.properties so a fork builds
 // without ours. No key means no update is ever offered.
-val updatePublicKeyValue: String = providers.gradleProperty("ymusic.updatePublicKey").orNull
+val updatePublicKeyValue: String = providers.gradleProperty("sparkmusic.updatePublicKey").orNull
     ?: updatePublicKey()
 
 // The key remote JS bundles must be signed with. Empty: only the shipped bundles ever run.
-val bundlePublicKeyValue: String = providers.gradleProperty("ymusic.bundlePublicKey").orNull
+val bundlePublicKeyValue: String = providers.gradleProperty("sparkmusic.bundlePublicKey").orNull
     ?: bundleSigningPublicKey()
 
 // Base url of the remote config service. Empty leaves the app on its compiled-in defaults.
 val remoteConfigBaseUrl: String = localServerUrl()
-    ?: providers.gradleProperty("ymusic.remoteConfigUrl").orNull
+    ?: providers.gradleProperty("sparkmusic.remoteConfigUrl").orNull
     ?: remoteConfigUrl()
 
 // local.server.ip with -PuseLocalServerIp, else "": a released build must not depend on
@@ -69,7 +69,7 @@ val remoteConfigBaseUrl: String = localServerUrl()
 val localIp: String = localServerIp()
 
 // Dev and test runs exec the ffmpeg staged from the sibling ffmpeg-build through
-// -Dio.ymusic.ffmpeg. A packaged build never sees this property: it uses the copy packed next to
+// -Dcom.pearlspark.sparkmusic.ffmpeg. A packaged build never sees this property: it uses the copy packed next to
 // the compose resources (see stagePackedFfmpeg). Set on the run and test TASKS, never on
 // compose.desktop.application.jvmArgs — those are baked into the packaged launcher.
 val ffmpegForDev: File? = FfmpegBuild.hostBinary(project)
@@ -78,20 +78,20 @@ if (ffmpegForDev != null) {
     val ffmpegPath = ffmpegForDev.absolutePath
     tasks.withType<Test>().configureEach {
         dependsOn(syncFfmpegHost)
-        systemProperty("io.ymusic.ffmpeg", ffmpegPath)
+        systemProperty("com.pearlspark.sparkmusic.ffmpeg", ffmpegPath)
     }
     tasks.withType<JavaExec>().matching { !it.name.contains("Distributable") && !it.name.contains("Release") }
         .configureEach {
             dependsOn(syncFfmpegHost)
-            systemProperty("io.ymusic.ffmpeg", ffmpegPath)
+            systemProperty("com.pearlspark.sparkmusic.ffmpeg", ffmpegPath)
         }
 }
 
 // Dev runs live in the checkout's workspace data dir (tools/dev-data.sh) and name its branch in the
-// window title. An explicit YMUSIC_DATA_DIR other than the workspace's own jvm/ keeps its one folder,
+// window title. An explicit SPARKMUSIC_DATA_DIR other than the workspace's own jvm/ keeps its one folder,
 // with no workspace. Run tasks only: a packaged launcher never carries these.
 val devRunWorkspace: DevWorkspace? by lazy {
-    val explicitDir = providers.environmentVariable("YMUSIC_DATA_DIR").orNull?.takeIf { it.isNotBlank() }
+    val explicitDir = providers.environmentVariable("SPARKMUSIC_DATA_DIR").orNull?.takeIf { it.isNotBlank() }
     devWorkspace()?.takeIf { workspace ->
         explicitDir == null || File(explicitDir).absoluteFile == File(workspace.root, "jvm").absoluteFile
     }
@@ -99,10 +99,10 @@ val devRunWorkspace: DevWorkspace? by lazy {
 val devRunBranch: String? by lazy { devBranch() }
 tasks.withType<JavaExec>().matching { !it.name.contains("Distributable") }.configureEach {
     devRunWorkspace?.let { workspace ->
-        environment("YMUSIC_DATA_DIR", File(workspace.root, "jvm").path)
-        systemProperty("ymusic.devWorkspace", workspace.name)
+        environment("SPARKMUSIC_DATA_DIR", File(workspace.root, "jvm").path)
+        systemProperty("sparkmusic.devWorkspace", workspace.name)
     }
-    devRunBranch?.let { systemProperty("ymusic.devBranch", it) }
+    devRunBranch?.let { systemProperty("sparkmusic.devBranch", it) }
 }
 
 // Host ffmpeg pack (CLI + libav DSOs) plus the MSE JNI that links the same libav, into compose
@@ -218,7 +218,7 @@ fun relinkMacJni(jni: File) {
 
 val generateBuildConfig by tasks.registering {
     val dsn = sentryDsn()
-    val release = "ymusic-desktop@$desktopVersion+${gitCommit()}"
+    val release = "sparkmusic-desktop@$desktopVersion+${gitCommit()}"
     val environment = sentryEnvironment()
     val outDir = layout.buildDirectory.dir("generated/buildconfig/kotlin")
     inputs.property("dsn", dsn)
@@ -236,13 +236,13 @@ val generateBuildConfig by tasks.registering {
         file.parentFile.mkdirs()
         file.writeText(
             """
-            package io.ymusic.desktop
+            package com.pearlspark.sparkmusic.desktop
 
             internal const val SENTRY_DSN = "$dsn"
             internal const val SENTRY_RELEASE = "$release"
             internal const val SENTRY_ENVIRONMENT = "$environment"
 
-            // The jar's engine_ymusic.js resource revision (Versions.engineJsVersion).
+            // The jar's engine_sparkmusic.js resource revision (Versions.engineJsVersion).
             internal const val ENGINE_JS_VERSION: Long = ${Versions.engineJsVersion}L
 
             // What the update check compares against the config's appUpdate.versionCode.
@@ -277,7 +277,7 @@ dependencies {
     "engineJsBundle"(project(":engine-js", "engineJs"))
 }
 val stageEngineJs by tasks.registering(Copy::class) {
-    from(engineJsBundle) { rename { "engine_ymusic.js" } }
+    from(engineJsBundle) { rename { "engine_sparkmusic.js" } }
     into(layout.buildDirectory.dir("engineJsResources"))
 }
 
@@ -335,15 +335,15 @@ tasks.register<JavaExec>("catalogue") {
     val jvmMainCompilation = kotlin.jvm().compilations.getByName("main")
     dependsOn(jvmMainCompilation.compileTaskProvider)
     classpath(jvmMainCompilation.output.allOutputs, jvmMainCompilation.runtimeDependencyFiles)
-    mainClass.set("io.ymusic.desktop.CatalogueMainKt")
+    mainClass.set("com.pearlspark.sparkmusic.desktop.CatalogueMainKt")
 }
 
 compose.desktop {
     application {
-        mainClass = "io.ymusic.desktop.MainKt"
+        mainClass = "com.pearlspark.sparkmusic.desktop.MainKt"
         // A FULL JDK is needed both by jpackage/jlink and by ProGuard (it links against the
         // platform classes — without them it can't even resolve java.lang.Object). The Gradle
-        // daemon often runs on a JBR that has neither, so find one; -Pymusic.jdkHome overrides.
+        // daemon often runs on a JBR that has neither, so find one; -Psparkmusic.jdkHome overrides.
         fullJdkHome?.let { javaHome = it }
         // Compose SwingPanel (MSE blit) needs AWT internals opened on the JBR/JDK.
         // Heap: without these, packaged HotSpot picks ~1/4 RAM (16g here) and
@@ -376,31 +376,31 @@ compose.desktop {
         }
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "YMusic"
+            packageName = "SparkMusic"
             packageVersion = desktopVersion
             description = "Music player"
-            vendor = "YMusic"
+            vendor = "SparkMusic"
             macOS {
                 // Stable across releases: the updater and Gatekeeper both identify the app by it.
-                bundleID = "io.ymusic.desktop"
+                bundleID = "com.pearlspark.sparkmusic.desktop"
                 minimumSystemVersion = Versions.macosMin
                 // The rounded-square dock tile; the runtime Taskbar icon (dev runs) is the same
-                // artwork from src/jvmMain/resources/ymusic_dock.png. macOS 26+ draws the
+                // artwork from src/jvmMain/resources/sparkmusic_dock.png. macOS 26+ draws the
                 // CFBundleIconName icon from macos/Assets.car instead (installMacIconAssets).
-                iconFile.set(project.file("ymusic.icns"))
-                // ymusic:// links open the app (Main.kt's open-URI handler takes them). Media files
+                iconFile.set(project.file("sparkmusic.icns"))
+                // sparkmusic:// links open the app (Main.kt's open-URI handler takes them). Media files
                 // list it under Open With (its open-file handler); Alternate never claims a default.
                 infoPlist {
                     extraKeysRawXml = """
                         <key>CFBundleIconName</key>
-                        <string>YMusic</string>
+                        <string>SparkMusic</string>
                         <key>CFBundleURLTypes</key>
                         <array>
                             <dict>
                                 <key>CFBundleURLName</key>
-                                <string>io.ymusic.desktop</string>
+                                <string>com.pearlspark.sparkmusic.desktop</string>
                                 <key>CFBundleURLSchemes</key>
-                                <array><string>ymusic</string></array>
+                                <array><string>sparkmusic</string></array>
                             </dict>
                         </array>
                         <key>CFBundleDocumentTypes</key>
@@ -465,14 +465,14 @@ compose.desktop {
                 perUserInstall = false
                 menu = true
                 shortcut = true
-                // Multi-res ICO (16–256 px): a one-off Skia render of ymusic_logo.xml's ring artwork
+                // Multi-res ICO (16–256 px): a one-off Skia render of sparkmusic_logo.xml's ring artwork
                 // clipped to a circle; without this jpackage falls back to its default Java/Compose
                 // icon on the installer dialog, Start-menu entry, and running window.
-                iconFile.set(project.file("ymusic.ico"))
+                iconFile.set(project.file("sparkmusic.ico"))
             }
             linux {
-                // :commonUi's ymusic_logo.xml rendered at 512 px, inset to 7/8 (Main.kt's runtime entry matches).
-                iconFile.set(project.file("ymusic.png"))
+                // :commonUi's sparkmusic_logo.xml rendered at 512 px, inset to 7/8 (Main.kt's runtime entry matches).
+                iconFile.set(project.file("sparkmusic.png"))
                 appCategory = "sound"
                 menuGroup = "AudioVideo;Audio;Player;"
             }
@@ -518,7 +518,7 @@ val linuxMimeTypes = listOf(
 val hostPlatform = "$hostOs-${if (hostArm64) "arm64" else "x64"}"
 
 // macOS 26 re-renders a bundle that has only an .icns into a flat Liquid Glass tile, dropping
-// the rings. Assets.car is compiled from macos/YMusic.icon (macos/build-icon.sh, needs Xcode 26);
+// the rings. Assets.car is compiled from macos/SparkMusic.icon (macos/build-icon.sh, needs Xcode 26);
 // jpackage cannot place it in Contents/Resources, so it goes in after, and the outer seal it
 // breaks is re-signed with the same identity, entitlements and flags.
 val macIconAssets = project.file("macos/Assets.car")
@@ -559,10 +559,10 @@ if (hostOs == "linux") {
             val root = File(temporaryDir, "deb").apply { deleteRecursively() }
             run("dpkg-deb", "-R", deb.path, root.path)
             val control = File(root, "DEBIAN/control")
-            control.writeText(control.readText().trimEnd() + "\nHomepage: https://ymusic.io\n")
+            control.writeText(control.readText().trimEnd() + "\nHomepage: https://sparkmusic.io\n")
             root.walk().filter { it.isFile && it.name.endsWith(".desktop") }.forEach {
                 val lines = it.readLines().map { line -> if (line.startsWith("Exec=")) "$line %F" else line }
-                it.writeText((lines + "StartupWMClass=io-ymusic-desktop-MainKt" + "MimeType=$linuxMimeTypes").joinToString("\n", postfix = "\n"))
+                it.writeText((lines + "StartupWMClass=io-sparkmusic-desktop-MainKt" + "MimeType=$linuxMimeTypes").joinToString("\n", postfix = "\n"))
             }
             run("dpkg-deb", "--root-owner-group", "--build", root.path, deb.path)
             root.deleteRecursively()
@@ -621,10 +621,10 @@ tasks.matching { it.name == "proguardReleaseJars" }.configureEach {
 }
 
 // The host's installer under a name that says what it is for, ready for sign-app-update.mjs:
-//   ./gradlew :desktopApp:releaseInstaller   →   build/release/YMusic-<version>-<platform>.<dmg|exe|deb>
+//   ./gradlew :desktopApp:releaseInstaller   →   build/release/SparkMusic-<version>-<platform>.<dmg|exe|deb>
 tasks.register<Copy>("releaseInstaller") {
     group = "distribution"
-    description = "Package the release installer for this OS/arch and name it YMusic-<version>-<platform>."
+    description = "Package the release installer for this OS/arch and name it SparkMusic-<version>-<platform>."
     val (task, dir, ext) = when (hostOs) {
         "macos" -> Triple("packageReleaseDmg", "dmg", "dmg")
         "windows" -> Triple("packageReleaseInnoSetup", "innosetup", "exe")
@@ -633,7 +633,7 @@ tasks.register<Copy>("releaseInstaller") {
     dependsOn(task)
     from(layout.buildDirectory.dir("compose/binaries/main-release/$dir"))
     include("*.$ext")
-    rename { "YMusic-$desktopVersion-$hostPlatform.$ext" }
+    rename { "SparkMusic-$desktopVersion-$hostPlatform.$ext" }
     into(layout.buildDirectory.dir("release"))
 }
 
@@ -656,9 +656,9 @@ val packageReleaseInnoSetup by tasks.registering(Exec::class) {
     onlyIf { hostOs == "windows" }
     dependsOn("createReleaseDistributable")
 
-    val script = project.file("installer/windows/ymusic.iss")
-    val iconFile = project.file("ymusic.ico")
-    val appDir = layout.buildDirectory.dir("compose/binaries/main-release/app/YMusic")
+    val script = project.file("installer/windows/sparkmusic.iss")
+    val iconFile = project.file("sparkmusic.ico")
+    val appDir = layout.buildDirectory.dir("compose/binaries/main-release/app/SparkMusic")
 
     inputs.file(script)
     inputs.file(iconFile)
@@ -673,13 +673,13 @@ val packageReleaseInnoSetup by tasks.registering(Exec::class) {
             isccPath.get().absolutePath,
             "/Qp",
             "/DAppVersion=$desktopVersion",
-            "/DAppPublisher=YMusic",
-            "/DAppURL=https://ymusic.io",
+            "/DAppPublisher=SparkMusic",
+            "/DAppURL=https://sparkmusic.io",
             "/DAppSourceDir=${appDir.get().asFile.absolutePath}",
             "/DIconFile=${iconFile.absolutePath}",
             "/DOutputDir=${out.absolutePath}",
             "/DArch=${if (hostArm64) "arm64" else "x64compatible"}",
-            "/DOutputBaseName=YMusic-Setup-$desktopVersion-$hostPlatform",
+            "/DOutputBaseName=SparkMusic-Setup-$desktopVersion-$hostPlatform",
             script.absolutePath,
         )
     }

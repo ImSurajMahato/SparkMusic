@@ -12,7 +12,7 @@ plugins {
 sqldelight {
     databases {
         create("SegmentDatabase") {
-            packageName.set("io.ymusic.ytmedia.db")
+            packageName.set("com.pearlspark.sparkmusic.ytmedia.db")
         }
     }
 }
@@ -23,7 +23,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.ytmedia"
+        namespace = "com.pearlspark.sparkmusic.ytmedia"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

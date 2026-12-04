@@ -200,12 +200,12 @@ static AVBufferRef *shared_device(const MseVkDevice *d, uint32_t *decode_ops)
 
 int mse_hwdev_use_vulkan(const MseVkDevice *d)
 {
-    const char *want = getenv("YMUSIC_HWDEC");
+    const char *want = getenv("SPARKMUSIC_HWDEC");
     AVBufferRef *dev = NULL;
     uint32_t ops = 0;
     uint64_t generation = 0;
     if (d && want && strcmp(want, "none") == 0) {
-        mse_critf(MSE_LOG_INFO, "hwdec off (YMUSIC_HWDEC=none)");
+        mse_critf(MSE_LOG_INFO, "hwdec off (SPARKMUSIC_HWDEC=none)");
         if (d->release)
             d->release(d->user);
         d = NULL;

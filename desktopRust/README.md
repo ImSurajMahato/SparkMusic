@@ -1,15 +1,15 @@
 # desktopRust
 
-The YMusic desktop app for macOS, Windows and Linux, written in Rust. Downloads and the setup shared
+The SparkMusic desktop app for macOS, Windows and Linux, written in Rust. Downloads and the setup shared
 with the other apps (JDK, Node.js, ffmpeg-build) are in the [root README](../README.md).
 
 ## Run
 
-Build the engine bundles from the YMusicV4 root once (again after changing `engine-js/`), then run the app:
+Build the engine bundles from the SparkMusicV4 root once (again after changing `engine-js/`), then run the app:
 
 ```sh
 ./gradlew :engine-js:closureJs :engine-js:closurePlayerJs
-cd desktopRust && cargo run -p ymusic
+cd desktopRust && cargo run -p sparkmusic
 ```
 
 Needs the Rust toolchain CI uses (`RUST_TOOLCHAIN` in [`release.yml`](../.github/workflows/release.yml)), and:
@@ -19,23 +19,23 @@ Needs the Rust toolchain CI uses (`RUST_TOOLCHAIN` in [`release.yml`](../.github
 - **Windows**: the `x86_64-pc-windows-gnu` toolchain with MSYS2's MinGW gcc on `PATH` (ARM64:
   `aarch64-pc-windows-gnullvm` with CLANGARM64's clang).
 
-The build reads the YMusicV4 checkout (C sources, engine bundles, strings, the version) from
-`YMUSIC_V4_DIR` and links ffmpeg-build's `out/<os>-<arch>` from `FFMPEG_BUILD_DIR`. They default to `..`
+The build reads the SparkMusicV4 checkout (C sources, engine bundles, strings, the version) from
+`SPARKMUSIC_V4_DIR` and links ffmpeg-build's `out/<os>-<arch>` from `FFMPEG_BUILD_DIR`. They default to `..`
 and `../../ffmpeg-build` (`.cargo/config.toml`); an environment variable of the same name overrides them.
 
-Debug builds keep their data in `YMusicRust` under the OS's local data dir, apart from the installed
-app's `~/.ymusic`; `--data-dir=` or `YMUSIC_DATA_DIR` picks another. Their window title names the branch
+Debug builds keep their data in `SparkMusicRust` under the OS's local data dir, apart from the installed
+app's `~/.sparkmusic`; `--data-dir=` or `SPARKMUSIC_DATA_DIR` picks another. Their window title names the branch
 they were built from.
 
 To run several debug builds side by side (one per worktree), set each worktree up with its own copy
-of the app data (YMusicV4's workspace setup script). It writes `.ymusic-dev-data` (`name=<workspace>`,
+of the app data (SparkMusicV4's workspace setup script). It writes `.sparkmusic-dev-data` (`name=<workspace>`,
 `root=<data folder>`) at the worktree root, which a debug build reads at launch: its data dir becomes
-`<root>/rust`, and it takes its own Windows AppUserModelID (`io.ymusic.windows.dev.<id>`), Linux app
-id (`io.ymusic.YMusic.dev<id>`) and MPRIS name (`org.mpris.MediaPlayer2.ymusic.dev<id>`), where `<id>`
+`<root>/rust`, and it takes its own Windows AppUserModelID (`com.pearlspark.sparkmusic.windows.dev.<id>`), Linux app
+id (`com.pearlspark.sparkmusic.SparkMusic.dev<id>`) and MPRIS name (`org.mpris.MediaPlayer2.sparkmusic.dev<id>`), where `<id>`
 is the 32-bit FNV-1a of the name in 8 hex digits, as the JVM app derives it. Only a workspace run names
-the branch in its Linux desktop entry; a debug run without one writes the shared `io.ymusic.YMusic` entry
+the branch in its Linux desktop entry; a debug run without one writes the shared `com.pearlspark.sparkmusic.SparkMusic` entry
 with the plain app name. A workspace run starts no
-OS media session (media keys, Now Playing) unless `YMUSIC_DEV_MEDIA_SESSION=1`. `--print-data-dir`
+OS media session (media keys, Now Playing) unless `SPARKMUSIC_DEV_MEDIA_SESSION=1`. `--print-data-dir`
 prints the data dir, workspace and title a launch would use and exits.
 
 At launch the data dir is made ready before anything opens a file in it, as the JVM app does
@@ -46,7 +46,7 @@ code (R90408) in a window of its own and quits. A database SQLite finds corrupt 
 moved aside as `<name>.corrupt-<time>` with its sidecars and started fresh (`data_files::open_database`,
 R90406). Any other boot failure shows "Something went wrong (code)" instead of exiting silently.
 
-Without YMusicV4's `secrets.properties` (its
+Without SparkMusicV4's `secrets.properties` (its
 `remote.config.url`, `bundle.signing.public.key`, `update.public.key`, `sentry.dsn`) the app runs on its
 embedded bundles, with no config service, QR sign-in, self-update or crash reports.
 
@@ -69,5 +69,5 @@ tools/package-windows.sh --setup            # installer
 
 ## License
 
-GPL-3.0 ([LICENSE](LICENSE)), like the rest of YMusicV4. The vendored gpui crates in `vendor/` keep
+GPL-3.0 ([LICENSE](LICENSE)), like the rest of SparkMusicV4. The vendored gpui crates in `vendor/` keep
 their own Apache-2.0 license ([vendor/README.md](vendor/README.md)).

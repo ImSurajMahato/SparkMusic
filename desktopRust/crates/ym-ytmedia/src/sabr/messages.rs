@@ -1,4 +1,4 @@
-//! SABR protobuf messages. Field numbers are the wire truth (YMusicV4 `yt-media/SABR.md` §3).
+//! SABR protobuf messages. Field numbers are the wire truth (SparkMusicV4 `yt-media/SABR.md` §3).
 
 use crate::proto::{Message, ProtoError, ProtoWriter};
 

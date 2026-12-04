@@ -5,10 +5,10 @@ plugins {
 }
 
 android {
-    namespace = "io.ymusic.playground.app"
+    namespace = "com.pearlspark.sparkmusic.playground.app"
     compileSdk = 36
     defaultConfig {
-        applicationId = "io.ymusic.playground"
+        applicationId = "com.pearlspark.sparkmusic.playground"
         minSdk = Versions.minSdk
         targetSdk = Versions.targetSdk
         versionCode = 1

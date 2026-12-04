@@ -4,5 +4,5 @@
     <!-- Shown when there is no artwork to derive the background from (the app accent). -->
     <color name="widget_fallback">#FF0B5CFF</color>
     <color name="widget_card_fallback">#FF5A2E2A</color>
-    <string name="widget_brand" translatable="false">YMUSIC</string>
+    <string name="widget_brand" translatable="false">SPARKMUSIC</string>
 </resources>

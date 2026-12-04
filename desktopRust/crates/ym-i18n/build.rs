@@ -1,4 +1,4 @@
-//! Generates the string tables from YMusicV4's compose-resources `values*/strings.xml`: one key
+//! Generates the string tables from SparkMusicV4's compose-resources `values*/strings.xml`: one key
 //! set (the default `values/`), every locale's translations, English fallback where a locale omits
 //! a key (brand marks are omitted on purpose). A `string-array` item is the string `name.N`
 //! (`month_abbr` item 0 = `Str::MonthAbbr0`).
@@ -16,8 +16,8 @@ struct Locale {
 }
 
 fn main() {
-    println!("cargo:rerun-if-env-changed=YMUSIC_V4_DIR");
-    let v4 = PathBuf::from(std::env::var("YMUSIC_V4_DIR").expect("YMUSIC_V4_DIR (set in .cargo/config.toml)"));
+    println!("cargo:rerun-if-env-changed=SPARKMUSIC_V4_DIR");
+    let v4 = PathBuf::from(std::env::var("SPARKMUSIC_V4_DIR").expect("SPARKMUSIC_V4_DIR (set in .cargo/config.toml)"));
     let resources = v4.join("commonUi/src/commonMain/composeResources");
     let mut locales = Vec::new();
     let mut dirs: Vec<PathBuf> = std::fs::read_dir(&resources)

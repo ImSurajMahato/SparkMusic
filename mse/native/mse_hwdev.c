@@ -40,7 +40,7 @@ static void hwdev_init(void)
         { AV_HWDEVICE_TYPE_CUDA, AV_PIX_FMT_CUDA, "cuda" },
         { AV_HWDEVICE_TYPE_VULKAN, AV_PIX_FMT_VULKAN, "vulkan" },
     };
-    const char *want = getenv("YMUSIC_HWDEC");
+    const char *want = getenv("SPARKMUSIC_HWDEC");
     size_t i;
     int adopted;
     pthread_mutex_lock(&g_mu);
@@ -49,7 +49,7 @@ static void hwdev_init(void)
     if (adopted)
         return;
     if (want && strcmp(want, "none") == 0) {
-        mse_critf(MSE_LOG_INFO, "hwdec off (YMUSIC_HWDEC=none)");
+        mse_critf(MSE_LOG_INFO, "hwdec off (SPARKMUSIC_HWDEC=none)");
         return;
     }
     for (i = 0; i < sizeof(kinds) / sizeof(kinds[0]); i++) {

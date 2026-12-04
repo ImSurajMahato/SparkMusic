@@ -1,5 +1,5 @@
-#ifndef YMUSIC_MSE_FFMPEG_H
-#define YMUSIC_MSE_FFMPEG_H
+#ifndef SPARKMUSIC_MSE_FFMPEG_H
+#define SPARKMUSIC_MSE_FFMPEG_H
 
 #include <stddef.h>
 #include <stdint.h>

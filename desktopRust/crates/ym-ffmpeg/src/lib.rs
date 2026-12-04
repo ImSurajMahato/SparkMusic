@@ -55,10 +55,10 @@ fn killed(_status: &std::process::ExitStatus) -> bool {
     false
 }
 
-/// `YMUSIC_FFMPEG`, else beside the executable (packaged), else the dev build's.
+/// `SPARKMUSIC_FFMPEG`, else beside the executable (packaged), else the dev build's.
 pub fn find_binary() -> Option<PathBuf> {
     let candidates = [
-        std::env::var_os("YMUSIC_FFMPEG").map(PathBuf::from),
+        std::env::var_os("SPARKMUSIC_FFMPEG").map(PathBuf::from),
         std::env::current_exe()
             .ok()
             .and_then(|exe| exe.parent().map(|dir| dir.join(format!("ffmpeg{}", std::env::consts::EXE_SUFFIX)))),
@@ -100,7 +100,7 @@ impl FfmpegMetadataGetter {
 
     fn binary(&self) -> Result<&Path, FfmpegError> {
         self.binary.as_deref().ok_or_else(|| {
-            FfmpegError::new("R40001", "no ffmpeg binary (YMUSIC_FFMPEG, beside the executable or the dev build)")
+            FfmpegError::new("R40001", "no ffmpeg binary (SPARKMUSIC_FFMPEG, beside the executable or the dev build)")
         })
     }
 

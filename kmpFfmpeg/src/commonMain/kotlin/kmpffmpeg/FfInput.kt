@@ -3,7 +3,7 @@ package kmpffmpeg
 import okio.Closeable
 
 /**
- * An ffmpeg input plus the lifecycle of whatever backs it — the coroutine-shaped port of YMusic-legacy's
+ * An ffmpeg input plus the lifecycle of whatever backs it — the coroutine-shaped port of SparkMusic-legacy's
  * `FfIoController`. For inputs ffmpeg can open by itself (`file:`, `http:`, `pipe:`, the app's `ymix:`)
  * the [passthrough] implementation is all you need. A source ffmpeg *can't* open directly — most
  * importantly Android's `content://` — is proxied, with its lifecycle split across two timing points:

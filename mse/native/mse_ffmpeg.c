@@ -395,7 +395,7 @@ static os_log_t mse_oslog(void)
     static int once;
     if (!once) {
         once = 1;
-        log = os_log_create("com.ymusic.mse", "v");
+        log = os_log_create("com.sparkmusic.mse", "v");
     }
     return log;
 }
@@ -4037,7 +4037,7 @@ void mse_av_recover_display(MseAv *a, double clock)
     vpresent_vt_resume(a->vp);
     if (a->vf.rd < a->vf.n)
         a->v_sent = a->vf.f[a->vf.rd].pts;
-    os_log(os_log_create("com.ymusic.mse", "v"),
+    os_log(os_log_create("com.sparkmusic.mse", "v"),
            "mse-v bg-unpark resync clock=%.3f rd=%zu/%zu", clock, a->vf.rd, a->vf.n);
     pthread_mutex_unlock(&a->mu);
 }

@@ -3,5 +3,5 @@ temp/
 build/
 **/build/
 **/node_modules/
-ymusic-android/
+sparkmusic-android/
 quickjs/native/quickjs/

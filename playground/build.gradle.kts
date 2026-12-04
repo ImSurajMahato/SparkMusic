@@ -23,7 +23,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.playground"
+        namespace = "com.pearlspark.sparkmusic.playground"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
@@ -113,13 +113,13 @@ tasks.withType<Test>().configureEach {
 
 compose.desktop {
     application {
-        mainClass = "io.ymusic.playground.MainKt"
+        mainClass = "com.pearlspark.sparkmusic.playground.MainKt"
         jvmArgs(
             "-Dmse.native.dir=${mseJniDir.get().asFile.absolutePath}",
         )
         nativeDistributions {
             targetFormats(TargetFormat.Dmg)
-            packageName = "YMusicPlayground"
+            packageName = "SparkMusicPlayground"
             packageVersion = "1.0.0"
         }
     }

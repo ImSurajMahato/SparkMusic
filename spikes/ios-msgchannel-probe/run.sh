@@ -5,7 +5,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$HERE/build"
 APP="$BUILD/Probe.app"
-BUNDLE_ID="com.ymusic.msgprobe"
+BUNDLE_ID="com.sparkmusic.msgprobe"
 TARGET="x86_64-apple-ios15.0-simulator"
 SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
 
@@ -24,7 +24,7 @@ cat > "$APP/Info.plist" <<'PLIST'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key><string>Probe</string>
-    <key>CFBundleIdentifier</key><string>com.ymusic.msgprobe</string>
+    <key>CFBundleIdentifier</key><string>com.sparkmusic.msgprobe</string>
     <key>CFBundleName</key><string>Probe</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>

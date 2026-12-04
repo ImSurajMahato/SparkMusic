@@ -14,7 +14,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.remoteconfig"
+        namespace = "com.pearlspark.sparkmusic.remoteconfig"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

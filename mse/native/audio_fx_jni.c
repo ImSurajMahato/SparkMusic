@@ -5,7 +5,7 @@
 #include <string.h>
 
 JNIEXPORT jlong JNICALL
-Java_io_ymusic_mse_AudioFxNative_create(JNIEnv *env, jclass cls)
+Java_io_sparkmusic_mse_AudioFxNative_create(JNIEnv *env, jclass cls)
 {
     (void)env;
     (void)cls;
@@ -13,7 +13,7 @@ Java_io_ymusic_mse_AudioFxNative_create(JNIEnv *env, jclass cls)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_destroy(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_AudioFxNative_destroy(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -21,7 +21,7 @@ Java_io_ymusic_mse_AudioFxNative_destroy(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_reset(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_AudioFxNative_reset(JNIEnv *env, jclass cls, jlong handle)
 {
     (void)env;
     (void)cls;
@@ -29,7 +29,7 @@ Java_io_ymusic_mse_AudioFxNative_reset(JNIEnv *env, jclass cls, jlong handle)
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_setRate(JNIEnv *env, jclass cls, jlong handle, jint rate)
+Java_io_sparkmusic_mse_AudioFxNative_setRate(JNIEnv *env, jclass cls, jlong handle, jint rate)
 {
     (void)env;
     (void)cls;
@@ -37,7 +37,7 @@ Java_io_ymusic_mse_AudioFxNative_setRate(JNIEnv *env, jclass cls, jlong handle, 
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_setEq(JNIEnv *env, jclass cls, jlong handle, jfloatArray bands)
+Java_io_sparkmusic_mse_AudioFxNative_setEq(JNIEnv *env, jclass cls, jlong handle, jfloatArray bands)
 {
     float tmp[AFX_BANDS];
     jsize n;
@@ -53,7 +53,7 @@ Java_io_ymusic_mse_AudioFxNative_setEq(JNIEnv *env, jclass cls, jlong handle, jf
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_setBass(JNIEnv *env, jclass cls, jlong handle, jfloat db)
+Java_io_sparkmusic_mse_AudioFxNative_setBass(JNIEnv *env, jclass cls, jlong handle, jfloat db)
 {
     (void)env;
     (void)cls;
@@ -61,7 +61,7 @@ Java_io_ymusic_mse_AudioFxNative_setBass(JNIEnv *env, jclass cls, jlong handle, 
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_setVirtualizer(JNIEnv *env, jclass cls, jlong handle, jfloat width)
+Java_io_sparkmusic_mse_AudioFxNative_setVirtualizer(JNIEnv *env, jclass cls, jlong handle, jfloat width)
 {
     (void)env;
     (void)cls;
@@ -69,7 +69,7 @@ Java_io_ymusic_mse_AudioFxNative_setVirtualizer(JNIEnv *env, jclass cls, jlong h
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_setPreamp(JNIEnv *env, jclass cls, jlong handle, jfloat db)
+Java_io_sparkmusic_mse_AudioFxNative_setPreamp(JNIEnv *env, jclass cls, jlong handle, jfloat db)
 {
     (void)env;
     (void)cls;
@@ -77,7 +77,7 @@ Java_io_ymusic_mse_AudioFxNative_setPreamp(JNIEnv *env, jclass cls, jlong handle
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_setSpeed(JNIEnv *env, jclass cls, jlong handle, jfloat speed)
+Java_io_sparkmusic_mse_AudioFxNative_setSpeed(JNIEnv *env, jclass cls, jlong handle, jfloat speed)
 {
     (void)env;
     (void)cls;
@@ -85,7 +85,7 @@ Java_io_ymusic_mse_AudioFxNative_setSpeed(JNIEnv *env, jclass cls, jlong handle,
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_setPitch(JNIEnv *env, jclass cls, jlong handle, jfloat pitch)
+Java_io_sparkmusic_mse_AudioFxNative_setPitch(JNIEnv *env, jclass cls, jlong handle, jfloat pitch)
 {
     (void)env;
     (void)cls;
@@ -93,7 +93,7 @@ Java_io_ymusic_mse_AudioFxNative_setPitch(JNIEnv *env, jclass cls, jlong handle,
 }
 
 JNIEXPORT jint JNICALL
-Java_io_ymusic_mse_AudioFxNative_stretch(
+Java_io_sparkmusic_mse_AudioFxNative_stretch(
     JNIEnv *env,
     jclass cls,
     jlong handle,
@@ -124,7 +124,7 @@ Java_io_ymusic_mse_AudioFxNative_stretch(
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_AudioFxNative_color(
+Java_io_sparkmusic_mse_AudioFxNative_color(
     JNIEnv *env,
     jclass cls,
     jlong handle,
@@ -144,7 +144,7 @@ Java_io_ymusic_mse_AudioFxNative_color(
 }
 
 JNIEXPORT jint JNICALL
-Java_io_ymusic_mse_AudioFxNative_levels(JNIEnv *env, jclass cls, jlong handle, jfloatArray out,
+Java_io_sparkmusic_mse_AudioFxNative_levels(JNIEnv *env, jclass cls, jlong handle, jfloatArray out,
                                        jint delay_frames)
 {
     float tmp[AFX_LEVELS];

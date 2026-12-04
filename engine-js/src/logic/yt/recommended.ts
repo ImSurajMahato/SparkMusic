@@ -1,4 +1,4 @@
-// The Recommended feed — legacy YMusicRecommendedFeedMod's job, wholly inside the bundle.
+// The Recommended feed — legacy SparkMusicRecommendedFeedMod's job, wholly inside the bundle.
 //
 // It is not a recommender: it is YouTube's OWN related-videos list for the music the user actually
 // played, kept locally and replayed as a feed. Everything is offline — reading it makes no network

@@ -68,7 +68,7 @@ fn printed_duration(binary: &Path, file: &Path) -> String {
 #[test]
 fn ffmpeg_prints_centiseconds_rounded_half_up() {
     let binary = find_binary()
-        .expect("no ffmpeg binary: set YMUSIC_FFMPEG, or build with FFMPEG_BUILD_DIR pointing at a built ffmpeg-build");
+        .expect("no ffmpeg binary: set SPARKMUSIC_FFMPEG, or build with FFMPEG_BUILD_DIR pointing at a built ffmpeg-build");
     let getter = FfmpegMetadataGetter::new(Some(binary.clone()));
     let dir = std::env::temp_dir().join(format!("ym-ffmpeg-duration-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();

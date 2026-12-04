@@ -7,11 +7,11 @@
 #   tools/dev-worktree.sh setup
 #       idempotent, inside any checkout: links the main checkout's gitignored build inputs
 #       (secrets.properties, local.properties, signing/), makes ../ffmpeg-build resolve, copies the built
-#       engine bundles, writes .ymusic-dev.env (FFMPEG_BUILD_DIR), then tools/dev-data.sh create (the
-#       checkout's own copy of ~/.ymusic)
+#       engine bundles, writes .sparkmusic-dev.env (FFMPEG_BUILD_DIR), then tools/dev-data.sh create (the
+#       checkout's own copy of ~/.sparkmusic)
 #   tools/dev-worktree.sh run kotlin|rust
 #       the desktop app of this checkout on its data dir; refuses without one (the Kotlin app's default
-#       is the real ~/.ymusic) unless YMUSIC_DATA_DIR names a dir
+#       is the real ~/.sparkmusic) unless SPARKMUSIC_DATA_DIR names a dir
 #   tools/dev-worktree.sh remove <path-or-branch> [--keep-data] [--delete-branch]
 #       git worktree remove, then deletes the worktree's data dir (unless --keep-data); a worktree with
 #       changes, or one git refuses to remove, keeps everything. The branch stays unless --delete-branch
@@ -20,8 +20,8 @@
 set -euo pipefail
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd -P)
-ENV_FILE_NAME=.ymusic-dev.env
-DATA_FILE_NAME=.ymusic-dev-data
+ENV_FILE_NAME=.sparkmusic-dev.env
+DATA_FILE_NAME=.sparkmusic-dev-data
 
 die() {
     echo "dev-worktree: $*" >&2
@@ -114,8 +114,8 @@ cmd_run() {
         kotlin | rust) ;;
         *) die "usage: tools/dev-worktree.sh run kotlin|rust" ;;
     esac
-    if [ ! -f "$root/$DATA_FILE_NAME" ] && [ -z "${YMUSIC_DATA_DIR:-}" ]; then
-        die "$root has no workspace data dir, so the app would run on its default one (the Kotlin app's is your real ~/.ymusic): run tools/dev-worktree.sh setup first, or set YMUSIC_DATA_DIR"
+    if [ ! -f "$root/$DATA_FILE_NAME" ] && [ -z "${SPARKMUSIC_DATA_DIR:-}" ]; then
+        die "$root has no workspace data dir, so the app would run on its default one (the Kotlin app's is your real ~/.sparkmusic): run tools/dev-worktree.sh setup first, or set SPARKMUSIC_DATA_DIR"
     fi
     case "$1" in
         kotlin)
@@ -132,7 +132,7 @@ cmd_run() {
             command -v cargo >/dev/null 2>&1 || PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
             command -v cargo >/dev/null 2>&1 || die "cargo not found (install Rust via rustup)"
             # findshlibs overflows its arithmetic on macOS, which panics a debug build.
-            exec cargo run -p ymusic --config 'profile.dev.package.findshlibs.overflow-checks=false'
+            exec cargo run -p sparkmusic --config 'profile.dev.package.findshlibs.overflow-checks=false'
             ;;
     esac
 }

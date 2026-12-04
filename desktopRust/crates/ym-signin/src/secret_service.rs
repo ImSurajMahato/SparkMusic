@@ -11,7 +11,7 @@ use libloading::Library;
 
 use crate::vault::KEY_LEN;
 
-const LABEL: &CStr = c"YMusic sign-in key";
+const LABEL: &CStr = c"SparkMusic sign-in key";
 const SECRET_SEARCH_ALL: c_int = 1 << 1;
 const G_IO_ERROR_CANCELLED: c_int = 19;
 

@@ -7,7 +7,7 @@ use ym_remote_config::{RelayError, RemoteConfig};
 
 use crate::paste::SessionCookie;
 
-const QR_PREFIX: &str = "ymusic-link:2:";
+const QR_PREFIX: &str = "sparkmusic-link:2:";
 const QR_KEY: &str = "k=";
 const KEY_LEN: usize = 32;
 const IV_LEN: usize = 16;

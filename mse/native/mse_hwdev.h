@@ -5,7 +5,7 @@
  * Desktop Linux GPU decode: one process-wide device. The renderer's own Vulkan device when the
  * app shares one (mse_hwdev_use_vulkan), else CUDA (NVDEC) first, then Vulkan video of its own.
  * The drivers are dlopen'd by libav, so a machine without them just gets NULL (software).
- * YMUSIC_HWDEC=none|cuda|vulkan overrides the choice (only none for a shared device).
+ * SPARKMUSIC_HWDEC=none|cuda|vulkan overrides the choice (only none for a shared device).
  */
 
 #include <libavcodec/avcodec.h>

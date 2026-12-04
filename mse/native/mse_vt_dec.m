@@ -27,7 +27,7 @@ static os_log_t vt_oslog(void)
     static int once;
     if (!once) {
         once = 1;
-        log = os_log_create("com.ymusic.mse", "v");
+        log = os_log_create("com.sparkmusic.mse", "v");
     }
     return log;
 }

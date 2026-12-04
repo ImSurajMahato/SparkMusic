@@ -15,7 +15,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.mediascanner"
+        namespace = "com.pearlspark.sparkmusic.mediascanner"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

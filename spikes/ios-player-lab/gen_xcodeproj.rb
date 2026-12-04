@@ -20,7 +20,7 @@ src_group = project.new_group("Sources", "Sources")
 target.add_file_references([src_group.new_file("PlayerLab.swift")])
 
 res_group = project.new_group("Resources", "Resources")
-res_refs = ["sample.mp4", "webview_ymusic.js"].map { |p| res_group.new_file(p) }
+res_refs = ["sample.mp4", "webview_sparkmusic.js"].map { |p| res_group.new_file(p) }
 target.add_resources(res_refs)
 
 # Info.plist (audio background mode so playback survives lock/background — a music app wants this).
@@ -42,7 +42,7 @@ target.build_configurations.each do |config|
   s = config.build_settings
   s["SWIFT_VERSION"] = "5.0"
   s["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0"
-  s["PRODUCT_BUNDLE_IDENTIFIER"] = "com.ymusic.iosplayerlab"
+  s["PRODUCT_BUNDLE_IDENTIFIER"] = "com.sparkmusic.iosplayerlab"
   s["PRODUCT_NAME"] = "$(TARGET_NAME)"
   s["INFOPLIST_FILE"] = "Supporting/Info.plist"
   s["TARGETED_DEVICE_FAMILY"] = "1,2" # iPhone + iPad

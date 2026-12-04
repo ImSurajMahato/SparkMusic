@@ -1,5 +1,5 @@
 //! The engine host: boots the remotely-updatable `engine.js` on QuickJS and serves its host
-//! protocols (quickjs/HOST_PROTOCOLS.md in YMusicV4), wire-identical to the Kotlin host.
+//! protocols (quickjs/HOST_PROTOCOLS.md in SparkMusicV4), wire-identical to the Kotlin host.
 
 mod cache;
 mod cache_protocol;

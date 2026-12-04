@@ -5,7 +5,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$HERE/build"
 APP="$BUILD/Probe.app"
-BUNDLE_ID="com.ymusic.mixedprobe"
+BUNDLE_ID="com.sparkmusic.mixedprobe"
 TARGET="x86_64-apple-ios15.0-simulator"
 SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
 
@@ -21,7 +21,7 @@ if [ ! -f "$CERT_DIR/identity.p12" ]; then
         -keyout "$CERT_DIR/key.pem" -out "$CERT_DIR/cert.pem" \
         -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1" >/dev/null 2>&1
     openssl pkcs12 -export -inkey "$CERT_DIR/key.pem" -in "$CERT_DIR/cert.pem" \
-        -out "$CERT_DIR/identity.p12" -passout pass:ymusic -name loopback >/dev/null 2>&1
+        -out "$CERT_DIR/identity.p12" -passout pass:sparkmusic -name loopback >/dev/null 2>&1
 fi
 
 echo "==> Compiling Probe.swift..."
@@ -37,7 +37,7 @@ cat > "$APP/Info.plist" <<'PLIST'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key><string>Probe</string>
-    <key>CFBundleIdentifier</key><string>com.ymusic.mixedprobe</string>
+    <key>CFBundleIdentifier</key><string>com.sparkmusic.mixedprobe</string>
     <key>CFBundleName</key><string>Probe</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>

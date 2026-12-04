@@ -3,7 +3,7 @@
 # Base: cirruslabs/android-sdk — a popular, maintained image that already ships the Android SDK
 # (platform android-35 + build-tools + accepted licenses), sdkmanager, JDK 21, and apt. We need the
 # Android SDK because the root project's composite build evaluates includeBuild("YMusicLegacy"), an
-# Android app whose :YMusicNative module must *configure* (it pins an NDK + externalNativeBuild). The
+# Android app whose :SparkMusicNative module must *configure* (it pins an NDK + externalNativeBuild). The
 # kmpHttp Kotlin/Native compile uses Konan's own bundled toolchain — it does NOT use the Android NDK.
 #
 # Kotlin/Native downloads its own LLVM toolchain + sysroot (cached in KONAN_DATA_DIR via a volume),
@@ -33,7 +33,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/*
 
-# Bake in the NDK that YMusicLegacy's :YMusicNative declares, so AGP doesn't re-download it (~GBs) on
+# Bake in the NDK that YMusicLegacy's :SparkMusicNative declares, so AGP doesn't re-download it (~GBs) on
 # every container run. It is only needed to *configure* that module; kmpHttp's native build ignores it.
 RUN yes | sdkmanager "ndk;28.2.13676358" >/dev/null
 

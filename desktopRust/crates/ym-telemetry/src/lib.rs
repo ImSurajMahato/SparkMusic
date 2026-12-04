@@ -43,7 +43,7 @@ const CODE_CAUSE_DEPTH: usize = 100;
 /// As the JVM app keeps.
 const MAX_BREADCRUMBS: usize = 200;
 /// This workspace's crates: a panic's culprit is the topmost of their frames, never the SDK's or gpui's.
-const IN_APP_CRATES: &[&str] = &["ymusic::", "ym_"];
+const IN_APP_CRATES: &[&str] = &["sparkmusic::", "ym_"];
 /// How long a panic waits for the app log's connection before it goes without its lines.
 const PANIC_CLAIM_WAIT: Duration = Duration::from_millis(200);
 
@@ -371,7 +371,7 @@ fn text_code(text: &str) -> Option<String> {
     })
 }
 
-/// `E#####` (YMusicV4, engine-js, the server) or `R#####` (this app): one throw site.
+/// `E#####` (SparkMusicV4, engine-js, the server) or `R#####` (this app): one throw site.
 fn is_site_code(code: &str) -> bool {
     let bytes = code.as_bytes();
     bytes.len() == 6 && matches!(bytes[0], b'E' | b'R') && bytes[1..].iter().all(u8::is_ascii_digit)

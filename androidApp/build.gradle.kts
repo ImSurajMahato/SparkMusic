@@ -12,7 +12,7 @@ plugins {
 // consumer here (no performance tracing).
 sentry {
     org.set("na-6d")
-    projectName.set("ymusic-kmp")
+    projectName.set("sparkmusic-kmp")
     authToken.set(sentryAuthToken())
     includeProguardMapping.set(true)
     autoUploadProguardMapping.set(sentryAuthToken().isNotEmpty())
@@ -37,15 +37,15 @@ sentry {
 
 val appVersionName = appVersionName()
 
-// Outputs read YMusic-<versionName>-<abi>-release.apk.
-base { archivesName.set("YMusic-$appVersionName") }
+// Outputs read SparkMusic-<versionName>-<abi>-release.apk.
+base { archivesName.set("SparkMusic-$appVersionName") }
 
 // The ABIs every native the app needs — quickjs, mse, ffmpeg — is built for. A device on any other
 // ABI could install an APK carrying only some of them and crash at the first engine call.
 val appAbis = FfmpegBuild.ANDROID_ABIS
 
 android {
-    namespace = "io.ymusic.android"
+    namespace = "com.pearlspark.sparkmusic.android"
     // okhttp-android 5.4 (via :kmpHttp) demands API 36+ for apps; libraries stay on Versions.compileSdk.
     compileSdk = 36
     // AGP strips the packaged .so files with this NDK and silently packs them unstripped if it's missing;
@@ -70,7 +70,7 @@ android {
         manifestPlaceholders["usesCleartextTraffic"] = configUrl.startsWith("http://").toString()
         // The key remote engine/player bundles must be signed with. Empty = shipped bundles only.
         buildConfigField("String", "BUNDLE_PUBLIC_KEY", "\"${bundleSigningPublicKey()}\"")
-        // The shipped engine_ymusic.js asset's revision (Versions.engineJsVersion).
+        // The shipped engine_sparkmusic.js asset's revision (Versions.engineJsVersion).
         buildConfigField("long", "ENGINE_JS_VERSION", "${Versions.engineJsVersion}L")
     }
 
@@ -192,7 +192,7 @@ dependencies {
     "engineJsBundle"(project(":engine-js", "engineJs"))
 }
 val copyEngineJs by tasks.registering(Copy::class) {
-    from(engineJsBundle) { rename { "engine_ymusic.js" } }
+    from(engineJsBundle) { rename { "engine_sparkmusic.js" } }
     into(layout.projectDirectory.dir("src/main/assets"))
 }
 
@@ -204,7 +204,7 @@ val copyEngineJs by tasks.registering(Copy::class) {
 val copyComposeResources by tasks.registering(Copy::class) {
     dependsOn(":commonUi:prepareComposeResourcesTaskForCommonMain")
     from(rootProject.file("commonUi/build/generated/compose/resourceGenerator/preparedResources/commonMain/composeResources"))
-    into(layout.projectDirectory.dir("src/main/assets/composeResources/io.ymusic.ui.resources"))
+    into(layout.projectDirectory.dir("src/main/assets/composeResources/com.pearlspark.sparkmusic.ui.resources"))
 }
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
     dependsOn(copyComposeResources, copyEngineJs)

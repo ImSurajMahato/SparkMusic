@@ -1,5 +1,5 @@
-#ifndef YMUSIC_MSE_CAPS_H
-#define YMUSIC_MSE_CAPS_H
+#ifndef SPARKMUSIC_MSE_CAPS_H
+#define SPARKMUSIC_MSE_CAPS_H
 
 /*
  * The device's video decoders as the JS player's MediaCapabilities queries see them: one table per

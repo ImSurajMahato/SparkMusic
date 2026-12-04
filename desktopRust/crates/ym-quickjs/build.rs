@@ -15,8 +15,8 @@ const SOURCES: &[&str] = &[
 ];
 
 fn main() {
-    println!("cargo:rerun-if-env-changed=YMUSIC_V4_DIR");
-    let v4 = PathBuf::from(std::env::var("YMUSIC_V4_DIR").expect("YMUSIC_V4_DIR (set in .cargo/config.toml)"));
+    println!("cargo:rerun-if-env-changed=SPARKMUSIC_V4_DIR");
+    let v4 = PathBuf::from(std::env::var("SPARKMUSIC_V4_DIR").expect("SPARKMUSIC_V4_DIR (set in .cargo/config.toml)"));
     let native = v4.join("quickjs/native");
     assert!(native.is_dir(), "no quickjs sources at {}", native.display());
 

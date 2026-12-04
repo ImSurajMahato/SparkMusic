@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# Builds the release ymusic on Windows (Git Bash; MinGW gcc, or clang on arm64, on PATH) and stages
-# the app folder: YMusic.exe, the packed ffmpeg.exe and the libav / MinGW runtime DLLs beside it,
+# Builds the release sparkmusic on Windows (Git Bash; MinGW gcc, or clang on arm64, on PATH) and stages
+# the app folder: SparkMusic.exe, the packed ffmpeg.exe and the libav / MinGW runtime DLLs beside it,
 # plus any runtime DLL the executable imports from the compiler's bin folder. --setup also
 # compiles the Inno Setup installer that the JVM app's updater runs over its own install
-# (tools/windows/ymusic.iss), named as the release asset YMusic-<version>-windows-<x64|arm64>-setup.exe.
+# (tools/windows/sparkmusic.iss), named as the release asset SparkMusic-<version>-windows-<x64|arm64>-setup.exe.
 #
 # usage: tools/package-windows.sh [--no-build] [--debug] [--setup | --setup-only] [--arch <x86_64|arm64>] [--out <dir>]
-#   --debug       stage target/debug/ymusic.exe (local update tests; dev hooks stay on)
-#   --setup-only  no build or staging: compile the installer from an app folder already at <out>/YMusic
+#   --debug       stage target/debug/sparkmusic.exe (local update tests; dev hooks stay on)
+#   --setup-only  no build or staging: compile the installer from an app folder already at <out>/SparkMusic
 #   --arch        the app folder's architecture (default: rustc's host)
-# env:   YMUSIC_V4_DIR      YMusicV4 checkout (default: the one this workspace sits in): icon, version line
-#        FFMPEG_BUILD_DIR   ffmpeg-build checkout (default: beside the YMusicV4 checkout), its out/windows-<arch>
+# env:   SPARKMUSIC_V4_DIR      SparkMusicV4 checkout (default: the one this workspace sits in): icon, version line
+#        FFMPEG_BUILD_DIR   ffmpeg-build checkout (default: beside the SparkMusicV4 checkout), its out/windows-<arch>
 #        ISCC               Inno Setup's compiler (default: the newest installed Inno Setup)
-#        YMUSIC_VERSION_NAME, YMUSIC_VERSION_CODE  as for the build (crates/ymusic/build.rs)
+#        SPARKMUSIC_VERSION_NAME, SPARKMUSIC_VERSION_CODE  as for the build (crates/sparkmusic/build.rs)
 #        CARGO_TARGET_DIR   default <workspace>/target
 #        SIGN_SCRIPT        a bash script that Authenticode-signs the files it is given in place; set, it signs
 #                           the app folder's executables and DLLs, then the uninstaller and the setup (Inno's SignTool)
 set -euo pipefail
 
-APP_NAME=YMusic
+APP_NAME=SparkMusic
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 build=1
@@ -41,7 +41,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 die() { echo "package-windows: $*" >&2; exit 1; }
-v4=$(cd "${YMUSIC_V4_DIR:-$root/..}" && pwd)
+v4=$(cd "${SPARKMUSIC_V4_DIR:-$root/..}" && pwd)
 if [[ -z $arch ]]; then
     # rustc's host, not uname: Git Bash may run emulated as x64 on an arm64 machine.
     case $(rustc -vV | sed -n 's/^host: //p') in
@@ -57,10 +57,10 @@ esac
 target_dir=${CARGO_TARGET_DIR:-$root/target}
 out=${out:-$target_dir/bundle}
 app=$out/$APP_NAME
-icon=$v4/desktopApp/ymusic.ico
-[[ -f $icon ]] || die "no icon at $icon (set YMUSIC_V4_DIR)"
-# The version line the binary reports (crates/ymusic/build.rs reads the same inputs).
-version=${YMUSIC_VERSION_NAME:-$(sed -n 's/^ymusic\.versionName=//p' "$v4/gradle.properties" | tr -d '[:space:]')}
+icon=$v4/desktopApp/sparkmusic.ico
+[[ -f $icon ]] || die "no icon at $icon (set SPARKMUSIC_V4_DIR)"
+# The version line the binary reports (crates/sparkmusic/build.rs reads the same inputs).
+version=${SPARKMUSIC_VERSION_NAME:-$(sed -n 's/^sparkmusic\.versionName=//p' "$v4/gradle.properties" | tr -d '[:space:]')}
 [[ -n $version ]] || die "no version in $v4/gradle.properties"
 
 if [[ $stage == 1 ]]; then
@@ -79,9 +79,9 @@ if [[ $stage == 1 ]]; then
     if [[ $build == 1 ]]; then
         cargo_profile=()
         [[ $profile == release ]] && cargo_profile=(--release --features production)
-        (cd "$root" && YMUSIC_V4_DIR=$v4 FFMPEG_BUILD_DIR=$ffmpeg_build cargo build ${cargo_profile[@]+"${cargo_profile[@]}"} -p ymusic)
+        (cd "$root" && SPARKMUSIC_V4_DIR=$v4 FFMPEG_BUILD_DIR=$ffmpeg_build cargo build ${cargo_profile[@]+"${cargo_profile[@]}"} -p sparkmusic)
     fi
-    binary=$target_dir/$profile/ymusic.exe
+    binary=$target_dir/$profile/sparkmusic.exe
     [[ -f $binary ]] || die "no $profile binary at $binary"
 
     rm -rf "$app"
@@ -118,5 +118,5 @@ fi
 # Git Bash would rewrite ISCC's /D… switches as POSIX paths.
 MSYS2_ARG_CONV_EXCL='*' "$iscc" /Qp "/DAppVersion=$version" "/DAppSourceDir=$(win "$app")" "/DIconFile=$(win "$icon")" \
     "/DOutputDir=$(win "$out")" "/DArch=$inno_arch" "/DOutputBaseName=$APP_NAME-$version-windows-$asset_arch-setup" \
-    ${signing[@]+"${signing[@]}"} "$(win "$root/tools/windows/ymusic.iss")"
+    ${signing[@]+"${signing[@]}"} "$(win "$root/tools/windows/sparkmusic.iss")"
 echo "package-windows: $out/$APP_NAME-$version-windows-$asset_arch-setup.exe"

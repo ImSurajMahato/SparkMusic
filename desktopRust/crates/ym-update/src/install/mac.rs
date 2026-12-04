@@ -45,7 +45,7 @@ impl Installer for MacDmgInstaller {
         let staged = parent.join(format!(".{name}.new-{}", update.version_code));
         remove_tree(&staged)?;
         let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_nanos();
-        let mount = std::env::temp_dir().join(format!("ymusic-update-{}-{stamp}", std::process::id()));
+        let mount = std::env::temp_dir().join(format!("sparkmusic-update-{}-{stamp}", std::process::id()));
         std::fs::create_dir_all(&mount)?;
         let (mount_arg, file_arg, staged_arg) = (path_str(&mount)?, path_str(file)?, path_str(&staged)?);
         run("hdiutil", &["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mount_arg, file_arg])?;

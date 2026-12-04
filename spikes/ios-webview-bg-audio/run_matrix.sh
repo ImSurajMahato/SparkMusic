@@ -30,10 +30,10 @@ xcrun simctl install booted build/BgAudioSpike.app
 xcrun simctl install booted build/BgAudioSpikeNoBG.app
 
 for MODE in plain session nowplaying silence kick private all native; do
-    run_one BgAudioSpike com.ymusic.bgspike bgspike "$MODE"
+    run_one BgAudioSpike com.sparkmusic.bgspike bgspike "$MODE"
 done
 for MODE in session native; do
-    run_one BgAudioSpikeNoBG com.ymusic.bgspike.nobg bgspike2 "$MODE"
+    run_one BgAudioSpikeNoBG com.sparkmusic.bgspike.nobg bgspike2 "$MODE"
 done
 
 echo "matrix done"

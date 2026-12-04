@@ -15,7 +15,7 @@ yesterday's host (its Kotlin decoders, QuickJS/`:mse` natives, host protocols). 
   host's public command API over canned HTTP, once per versionCode (JS gates on `versions.app`).
 - `run.sh [tag…]` — local: builds `-Pproduction` bundles from the working tree (uncommitted edits included),
   then runs every tag (or the named ones) in a reused worktree under `$COMPAT_DIR`
-  (default `$TMPDIR/ymusic-compat`).
+  (default `$TMPDIR/sparkmusic-compat`).
 - CI: the release build (`.github/workflows/release.yml`, on every master push and `release-*` tag) builds the
   bundles once, then runs one concurrent job per tag for five tags (`COMPAT_SPREAD=5`); the draft release
   waits for all of them. `COMPAT_SPREAD=5 compat/run.sh` checks the same five locally; plain `run.sh` checks

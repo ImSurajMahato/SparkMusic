@@ -19,7 +19,7 @@ const MAX_LINES: i64 = 10_000;
 const DELIVERY_TIMEOUT: Duration = Duration::from_secs(60);
 const RETRY_MIN: Duration = Duration::from_secs(60);
 const RETRY_MAX: Duration = Duration::from_secs(30 * 60);
-const CLIENT: &str = concat!("ymusic-rust/", env!("CARGO_PKG_VERSION"));
+const CLIENT: &str = concat!("sparkmusic-rust/", env!("CARGO_PKG_VERSION"));
 
 /// This launch's log id as a trace id, which every event carries.
 static LAUNCH_TRACE: OnceLock<TraceId> = OnceLock::new();

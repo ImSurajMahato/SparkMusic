@@ -214,13 +214,13 @@ internal suspend fun ffmpegInputResolverChecks(cfg: FfmpegTestConfig) {
         }
     }
 
-    val meta = FfmpegMetadataGetter(bin, resolver).getMetadata(Uri.parse("ymusic-content://42"))
+    val meta = FfmpegMetadataGetter(bin, resolver).getMetadata(Uri.parse("sparkmusic-content://42"))
 
-    assertEquals("ymusic-content://42", resolvedUri, "resolver should see the logical uri")
+    assertEquals("sparkmusic-content://42", resolvedUri, "resolver should see the logical uri")
     assertEquals("flac", meta.container.name, "should probe the resolved file: spec")
     assertEquals("Midnight Drive", meta.container.metadataMap.title)
     assertEquals(
-        "ymusic-content://42",
+        "sparkmusic-content://42",
         meta.uri.toString(),
         "result keeps the logical uri, not the spec"
     )

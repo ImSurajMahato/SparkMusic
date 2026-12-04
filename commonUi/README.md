@@ -35,7 +35,7 @@ The shared Compose Multiplatform app UI (jvm + android; iOS later).
   playlist does the same through the Library's tab-row `AppBarSlot` (X · "N selected" · Select all · Remove from
   playlist · Remove from disk · Add to playlist · ⋮ Play / Queue next / Queue last); Remove from playlist asks first ("Remove N songs from playlist?"), the rest reuse the Songs tab's dialogs.
 
-- **SponsorBlock seam** — `ymusic.ui.sponsorblock`: `SponsorBlockApi` + `MockSponsorBlockApi` +
+- **SponsorBlock seam** — `sparkmusic.ui.sponsorblock`: `SponsorBlockApi` + `MockSponsorBlockApi` +
   SQLite cache/whitelist (`SponsorBlockStore`) + `SponsorBlockService` + `SponsorBlockCoordinator`
   (queue videoId → `Player.setSkipSegments`). The mock returns a 0–10s intro and a 60–75s mid-roll;
   swap `AppGraph`'s `sponsorBlockApi` for the real `/sponsorBlock/getSkipSegments` client when that
@@ -50,7 +50,7 @@ The shared Compose Multiplatform app UI (jvm + android; iOS later).
   inbox. The desktop deletes the inbox as soon as it receives the payload.
 
 - **Outside links** — shells hand every url they are opened with to `IncomingLinks.open` (Android VIEW intents for
-  youtube.com / youtu.be / `ymusic://`; desktop macOS + iOS `ymusic://` only — no
+  youtube.com / youtu.be / `sparkmusic://`; desktop macOS + iOS `sparkmusic://` only — no
   universal links, and Windows/Linux have no protocol registration or single-instance hand-off yet). `AppRoot`
   drains it and asks the engine (`resolveLink` → engine-js `yt/resolve-link`, which owns every YouTube url shape and
   the handle → channel lookup) what it opens: a video plays with its radio (or the link's playlist) in Now Playing,
@@ -73,7 +73,7 @@ The shared Compose Multiplatform app UI (jvm + android; iOS later).
 
 - **Playlist transfer** (`PlaylistTransfer.kt`) — the Playlists tab's ⋮ menu: Import from device (shell
   `DevicePlaylistSource`; Android reads MediaStore playlists and keeps only members matching a Library item, merged
-  by name), Back up (`createDocument` → a `ymusic.playlists` v1 JSON of every user playlist's codes) and Restore
+  by name), Back up (`createDocument` → a `sparkmusic.playlists` v1 JSON of every user playlist's codes) and Restore
   (`openDocument` → Merge by name or Replace all, via `BetterMediaStore.restorePlaylists`). Smart playlists are
   never included. Each action hides when its `AppGraph` seam is null.
 

@@ -29,7 +29,7 @@ function decodeComponent(s: string): string {
   }
 }
 
-/** [url] split without the URL API (absent in QuickJS). A schemeless or "ymusic://app/…" url has
+/** [url] split without the URL API (absent in QuickJS). A schemeless or "sparkmusic://app/…" url has
  *  host "" / "app" — only a youtu.be or music.youtube.com host changes the routing. */
 function parseLink(url: string): ParsedLink {
   let rest = url.trim();

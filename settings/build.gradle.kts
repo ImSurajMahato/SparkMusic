@@ -14,7 +14,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.settings"
+        namespace = "com.pearlspark.sparkmusic.settings"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

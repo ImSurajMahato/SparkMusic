@@ -13,7 +13,7 @@ kotlin {
     }
 
     android {
-        namespace = "io.ymusic.imageloader"
+        namespace = "com.pearlspark.sparkmusic.imageloader"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

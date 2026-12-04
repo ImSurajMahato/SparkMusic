@@ -5,7 +5,7 @@ shells, on a real iPhone/iPad, over the AVFoundation local + MSE YouTube engines
 `:desktopApp` and `:androidApp`.
 
 `iosApp/iOSApp.swift` (SwiftUI `@main`) hosts `MainViewControllerKt.MainViewController()` from the
-`:commonUi` **YMusicApp** framework, which builds the iOS `AppGraph` and runs `App(graph)`.
+`:commonUi` **SparkMusicApp** framework, which builds the iOS `AppGraph` and runs `App(graph)`.
 
 ## SDK / Xcode requirement
 
@@ -41,12 +41,12 @@ x86_64), so this app **cannot run in an Intel Mac's Simulator**. Apple Silicon h
 1. `ruby gen_xcodeproj.rb` (regenerates `iosApp.xcodeproj`; needs the `xcodeproj` gem)
 2. `open iosApp.xcodeproj`
 3. Target **iosApp** → **Signing & Capabilities** → pick your **Team** (change the bundle id if
-   `com.ymusic.iosapp` is taken).
+   `com.sparkmusic.iosapp` is taken).
 4. Plug in + unlock + **Trust** the device; select it as the run destination.
 5. **Run** (⌘R). First launch: **Settings → General → VPN & Device Management** → trust the profile.
 
 The Gradle build phase runs `:iosAppKotlin:embedAndSignAppleFrameworkForXcode -PkmpTargets=all`
-(plus `-PiosAllowUndefined=true` on Xcode < 26, see above) to build + embed + sign `YMusicApp.framework`. `-PkmpTargets=all` configures
+(plus `-PiosAllowUndefined=true` on Xcode < 26, see above) to build + embed + sign `SparkMusicApp.framework`. `-PkmpTargets=all` configures
 `iosArm64` on this Intel host; `JAVA_HOME` is set to `$HOME/.sdkman/candidates/java/current`.
 
 Signing is the only manual step — this environment can't enter your Apple ID; Xcode does it locally.

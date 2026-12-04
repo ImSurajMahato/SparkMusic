@@ -2505,7 +2505,7 @@ void mse_ios_log(const char *msg)
         return;
     mse_critf(MSE_LOG_INFO, "%s", msg);
 #ifdef __APPLE__
-    os_log_with_type(os_log_create("com.ymusic.mse", "v"), OS_LOG_TYPE_INFO, "%{public}s", msg);
+    os_log_with_type(os_log_create("com.sparkmusic.mse", "v"), OS_LOG_TYPE_INFO, "%{public}s", msg);
 #endif
 }
 

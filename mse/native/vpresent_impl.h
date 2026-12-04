@@ -1,5 +1,5 @@
-#ifndef YMUSIC_VPRESENT_IMPL_H
-#define YMUSIC_VPRESENT_IMPL_H
+#ifndef SPARKMUSIC_VPRESENT_IMPL_H
+#define SPARKMUSIC_VPRESENT_IMPL_H
 
 /* Presenter internals shared by the kinds (vpresent_*.c). */
 

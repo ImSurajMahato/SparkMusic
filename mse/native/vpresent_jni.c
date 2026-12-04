@@ -210,7 +210,7 @@ static HWND jawt_hwnd(JNIEnv *env, jobject component)
 #endif
 
 JNIEXPORT jlong JNICALL
-Java_io_ymusic_mse_VideoPresenterNative_create(JNIEnv *env, jclass cls, jobject canvas, jobject sink)
+Java_io_sparkmusic_mse_VideoPresenterNative_create(JNIEnv *env, jclass cls, jobject canvas, jobject sink)
 {
     JniSink *s;
     VpSink vs;
@@ -269,7 +269,7 @@ Java_io_ymusic_mse_VideoPresenterNative_create(JNIEnv *env, jclass cls, jobject 
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_VideoPresenterNative_destroy(JNIEnv *env, jclass cls, jlong handle)
+Java_io_sparkmusic_mse_VideoPresenterNative_destroy(JNIEnv *env, jclass cls, jlong handle)
 {
     VPresenter *p = (VPresenter *)(intptr_t)handle;
     (void)env;
@@ -281,7 +281,7 @@ Java_io_ymusic_mse_VideoPresenterNative_destroy(JNIEnv *env, jclass cls, jlong h
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_VideoPresenterNative_setSize(JNIEnv *env, jclass cls, jlong handle, jint w, jint h)
+Java_io_sparkmusic_mse_VideoPresenterNative_setSize(JNIEnv *env, jclass cls, jlong handle, jint w, jint h)
 {
     (void)env;
     (void)cls;
@@ -289,7 +289,7 @@ Java_io_ymusic_mse_VideoPresenterNative_setSize(JNIEnv *env, jclass cls, jlong h
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_VideoPresenterNative_layout(JNIEnv *env, jclass cls, jlong handle, jint x, jint y,
+Java_io_sparkmusic_mse_VideoPresenterNative_layout(JNIEnv *env, jclass cls, jlong handle, jint x, jint y,
                                                jint w, jint h)
 {
     (void)env;
@@ -306,7 +306,7 @@ Java_io_ymusic_mse_VideoPresenterNative_layout(JNIEnv *env, jclass cls, jlong ha
 }
 
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_VideoPresenterNative_setOverlayHidden(JNIEnv *env, jclass cls, jlong handle,
+Java_io_sparkmusic_mse_VideoPresenterNative_setOverlayHidden(JNIEnv *env, jclass cls, jlong handle,
                                                          jboolean hidden)
 {
     (void)env;
@@ -321,7 +321,7 @@ Java_io_ymusic_mse_VideoPresenterNative_setOverlayHidden(JNIEnv *env, jclass cls
 
 /* Pixel count of the picture on screen; copied into rgb (TYPE_INT_RGB raster) only when it fits. */
 JNIEXPORT jint JNICALL
-Java_io_ymusic_mse_VideoPresenterNative_snapshot(JNIEnv *env, jclass cls, jlong handle,
+Java_io_sparkmusic_mse_VideoPresenterNative_snapshot(JNIEnv *env, jclass cls, jlong handle,
                                                  jintArray rgb, jintArray wh)
 {
     VPresenter *p = (VPresenter *)(intptr_t)handle;
@@ -355,7 +355,7 @@ Java_io_ymusic_mse_VideoPresenterNative_snapshot(JNIEnv *env, jclass cls, jlong 
 
 /* memcpy BGRA into TYPE_INT_RGB. IntBuffer.get of 4K is several ms. */
 JNIEXPORT void JNICALL
-Java_io_ymusic_mse_VideoPresenterNative_copyBgra(JNIEnv *env, jclass cls, jobject buf, jintArray rgb,
+Java_io_sparkmusic_mse_VideoPresenterNative_copyBgra(JNIEnv *env, jclass cls, jobject buf, jintArray rgb,
                                                  jint n)
 {
     void *src;

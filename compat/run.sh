@@ -5,7 +5,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(dirname "$here")
-work=${COMPAT_DIR:-${TMPDIR:-/tmp}/ymusic-compat}
+work=${COMPAT_DIR:-${TMPDIR:-/tmp}/sparkmusic-compat}
 mkdir -p "$work/bundles" "$work/wt"
 
 (cd "$root" && ./gradlew -q -Pproduction=true :engine-js:closureJs :engine-js:closurePlayerJs)
@@ -23,7 +23,7 @@ for tag in "${tags[@]}"; do
     [ -f "$root/local.properties" ] && cp "$root/local.properties" "$checkout/"
     "$here/overlay.sh" "$checkout" "$work/bundles"
     echo "== $tag (host versionCodes: $(tr '\n' ' ' < "$checkout/dynamic-engine/build/compat/app-versions"))"
-    if (cd "$checkout" && ./gradlew -q :dynamic-engine:jvmTest --tests 'io.ymusic.dynamicengine.compat.*' --rerun); then
+    if (cd "$checkout" && ./gradlew -q :dynamic-engine:jvmTest --tests 'com.pearlspark.sparkmusic.dynamicengine.compat.*' --rerun); then
         echo "✅ $tag"
     else
         echo "❌ $tag — today's bundles break this shipped host"

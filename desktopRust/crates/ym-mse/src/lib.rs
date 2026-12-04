@@ -1,4 +1,4 @@
-//! YMusicV4's C Media Source host for the player bundle's `__mse*` natives: demux, decode, the
+//! SparkMusicV4's C Media Source host for the player bundle's `__mse*` natives: demux, decode, the
 //! A/V clock and audio output all live in C; this crate owns one host and its process hooks.
 
 #[cfg(target_os = "linux")]

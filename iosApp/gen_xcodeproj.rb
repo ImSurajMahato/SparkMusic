@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 # Generates iosApp.xcodeproj — the iOS product shell that runs the shared Compose UI (:commonUi's
-# YMusicApp framework) on a device. Gradle builds + embeds + signs the framework
+# SparkMusicApp framework) on a device. Gradle builds + embeds + signs the framework
 # (:commonUi:embedAndSignAppleFrameworkForXcode, -PkmpTargets=all so iosArm64 is configured on this
 # Intel host); Xcode compiles iosApp/iOSApp.swift, which hosts MainViewControllerKt.MainViewController.
 #
@@ -29,7 +29,7 @@ target.add_resources([
   project.new_file("Assets.xcassets"),
 ])
 
-gradle_phase = target.new_shell_script_build_phase("Build & embed YMusicApp.framework (Compose/Kotlin)")
+gradle_phase = target.new_shell_script_build_phase("Build & embed SparkMusicApp.framework (Compose/Kotlin)")
 gradle_phase.shell_script = <<~SH
   set -e
   export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -52,26 +52,26 @@ gradle_phase.shell_script = <<~SH
   # Xcode < 26 lacks Compose 1.11.1's iOS 26 UIViewLayoutRegion; only there link with dynamic_lookup.
   ALLOW_UNDEFINED=""
   if [ "${XCODE_VERSION_MAJOR:-0}" -lt 2600 ]; then
-    echo "warning: Xcode ${XCODE_VERSION_ACTUAL:-?} is older than 26: YMusicApp.framework links with -undefined dynamic_lookup, so a missing symbol crashes at runtime instead of failing the build"
+    echo "warning: Xcode ${XCODE_VERSION_ACTUAL:-?} is older than 26: SparkMusicApp.framework links with -undefined dynamic_lookup, so a missing symbol crashes at runtime instead of failing the build"
     ALLOW_UNDEFINED="-PiosAllowUndefined=true"
   fi
   ./gradlew --no-daemon :iosAppKotlin:embedAndSignAppleFrameworkForXcode -PkmpTargets=all $ALLOW_UNDEFINED
-  FW="$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/YMusicApp.framework"
+  FW="$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/SparkMusicApp.framework"
   if [ -n "$SIGN_ID" ] && [ "$SIGN_ID" != "-" ] && [ -d "$FW" ]; then
     /usr/bin/codesign --force --sign "$SIGN_ID" --timestamp=none "$FW"
   fi
 SH
 target.build_phases.unshift(target.build_phases.delete(gradle_phase))
 
-# Last, after Info.plist is processed: the version is gradle.properties' ymusic.versionName and
-# ymusic.versionCode, shared with Android and desktop.
+# Last, after Info.plist is processed: the version is gradle.properties' sparkmusic.versionName and
+# sparkmusic.versionCode, shared with Android and desktop.
 version_phase = target.new_shell_script_build_phase("Stamp version from gradle.properties")
 version_phase.shell_script = <<~'SH'
 set -e
-v=$(sed -n 's/^ymusic\.versionName=//p' "$SRCROOT/../gradle.properties")
-c=$(sed -n 's/^ymusic\.versionCode=//p' "$SRCROOT/../gradle.properties")
-[ -n "$v" ] || { echo "error: ymusic.versionName missing from gradle.properties"; exit 1; }
-[ -n "$c" ] || { echo "error: ymusic.versionCode missing from gradle.properties"; exit 1; }
+v=$(sed -n 's/^sparkmusic\.versionName=//p' "$SRCROOT/../gradle.properties")
+c=$(sed -n 's/^sparkmusic\.versionCode=//p' "$SRCROOT/../gradle.properties")
+[ -n "$v" ] || { echo "error: sparkmusic.versionName missing from gradle.properties"; exit 1; }
+[ -n "$c" ] || { echo "error: sparkmusic.versionCode missing from gradle.properties"; exit 1; }
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $v" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $c" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
 SH
@@ -80,7 +80,7 @@ target.build_configurations.each do |config|
   s = config.build_settings
   s["SWIFT_VERSION"] = "5.0"
   s["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0"
-  s["PRODUCT_BUNDLE_IDENTIFIER"] = "com.ymusic.iosapp"
+  s["PRODUCT_BUNDLE_IDENTIFIER"] = "com.sparkmusic.iosapp"
   s["PRODUCT_NAME"] = "$(TARGET_NAME)"
   s["INFOPLIST_FILE"] = "iosApp/Info.plist"
   s["TARGETED_DEVICE_FAMILY"] = "1,2"
@@ -93,7 +93,7 @@ target.build_configurations.each do |config|
   # No iosX64 target: the simulator path is arm64-only (Apple-Silicon hosts).
   s["FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]"] = "$(SRCROOT)/../commonUi/build/bin/iosArm64/debugFramework"
   s["FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]"] = "$(SRCROOT)/../commonUi/build/bin/iosSimulatorArm64/debugFramework"
-  s["OTHER_LDFLAGS"] = "-framework YMusicApp"
+  s["OTHER_LDFLAGS"] = "-framework SparkMusicApp"
 end
 
 project.save

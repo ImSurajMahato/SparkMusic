@@ -16,7 +16,7 @@ echo "==> Building Player.framework (macosX64)..."
 [ -d "$FW_DIR/Player.framework" ] || { echo "framework not found at $FW_DIR"; exit 1; }
 
 # The WKWebView (YouTube) tab injects the built webview-js bundle; build it if missing.
-ENGINE_JS="$ROOT/webview-js/dist/webview_ymusic.js"
+ENGINE_JS="$ROOT/webview-js/dist/webview_sparkmusic.js"
 if [ ! -f "$ENGINE_JS" ]; then
     echo "==> Building webview-js bundle..."
     (cd "$ROOT/webview-js" && { [ -d node_modules ] || npm install; } && npm run build:prod)
@@ -39,7 +39,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources"
 cp "$BUILD/PlayerLab" "$APP/Contents/MacOS/PlayerLab"
 cp -R "$FW_DIR/Player.framework" "$APP/Contents/Frameworks/"
-cp "$ENGINE_JS" "$APP/Contents/Resources/webview_ymusic.js"
+cp "$ENGINE_JS" "$APP/Contents/Resources/webview_sparkmusic.js"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -47,7 +47,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key><string>PlayerLab</string>
-    <key>CFBundleIdentifier</key><string>com.ymusic.playerlab</string>
+    <key>CFBundleIdentifier</key><string>com.sparkmusic.playerlab</string>
     <key>CFBundleName</key><string>PlayerLab</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>

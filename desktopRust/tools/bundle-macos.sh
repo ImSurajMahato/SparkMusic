@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the release ymusic and assembles YMusic.app around it: Info.plist (ymusic:// links, media
+# Builds the release sparkmusic and assembles SparkMusic.app around it: Info.plist (sparkmusic:// links, media
 # files under Open With at rank Alternate), the icon, the libav dylibs in Contents/Frameworks and the
 # packed ffmpeg next to the executable (where downloads look for it), relinked to load only from
 # inside the bundle, then signed. --dmg also packs it into the disk image the JVM app's updater
@@ -8,22 +8,22 @@
 # from PATH or a throwaway venv.
 #
 # usage: tools/bundle-macos.sh [--no-build] [--debug] [--dmg] [--release] [--out <dir>]
-#   --debug    bundle target/debug/ymusic (local update tests; dev hooks stay on)
-#   The release profile also leaves ymusic.dSYM in <out>/debug for the Sentry upload.
+#   --debug    bundle target/debug/sparkmusic (local update tests; dev hooks stay on)
+#   The release profile also leaves sparkmusic.dSYM in <out>/debug for the Sentry upload.
 #   --release  the shipped identity: the JVM app's bundle id (its Keychain item and updater carry
 #              over), a DMG, a real signing identity, notarized (the Apple ID inputs are required)
-# env:   YMUSIC_V4_DIR      YMusicV4 checkout (default: the one this workspace sits in): icon sources, the version line
-#        FFMPEG_BUILD_DIR   ffmpeg-build checkout (default: beside the YMusicV4 checkout), its out/macos-<arch>
+# env:   SPARKMUSIC_V4_DIR      SparkMusicV4 checkout (default: the one this workspace sits in): icon sources, the version line
+#        FFMPEG_BUILD_DIR   ffmpeg-build checkout (default: beside the SparkMusicV4 checkout), its out/macos-<arch>
 #        CODESIGN_IDENTITY  default "-" (ad-hoc); a real identity also gets the hardened runtime.
 #                           The JVM updater swaps in only a bundle signed by the installed app's team.
-#        YMUSIC_VERSION_NAME, YMUSIC_VERSION_CODE  as for the build (crates/ymusic/build.rs)
-#        YMUSIC_MAC_APPLE_ID, YMUSIC_MAC_APPLE_PASSWORD, YMUSIC_MAC_TEAM_ID  notarization (--release)
+#        SPARKMUSIC_VERSION_NAME, SPARKMUSIC_VERSION_CODE  as for the build (crates/sparkmusic/build.rs)
+#        SPARKMUSIC_MAC_APPLE_ID, SPARKMUSIC_MAC_APPLE_PASSWORD, SPARKMUSIC_MAC_TEAM_ID  notarization (--release)
 #        CARGO_TARGET_DIR   default <workspace>/target
 set -euo pipefail
 
-DEV_BUNDLE_ID=io.ymusic.desktop.rust
-RELEASE_BUNDLE_ID=io.ymusic.desktop
-APP_NAME=YMusic
+DEV_BUNDLE_ID=com.pearlspark.sparkmusic.desktop.rust
+RELEASE_BUNDLE_ID=com.pearlspark.sparkmusic.desktop
+APP_NAME=SparkMusic
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 build=1
@@ -43,7 +43,7 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
-v4=$(cd "${YMUSIC_V4_DIR:-$root/..}" && pwd)
+v4=$(cd "${SPARKMUSIC_V4_DIR:-$root/..}" && pwd)
 arch=$(uname -m)
 ffmpeg_build=$(cd "${FFMPEG_BUILD_DIR:-$root/../../ffmpeg-build}" && pwd)
 ffmpeg_root=$ffmpeg_build/out/macos-$arch
@@ -55,11 +55,11 @@ bundle_id=$DEV_BUNDLE_ID
 
 die() { echo "bundle-macos: $*" >&2; exit 1; }
 [[ -f $ffmpeg_root/pack/ffmpeg ]] || die "no packed ffmpeg at $ffmpeg_root/pack/ffmpeg (set FFMPEG_BUILD_DIR)"
-[[ -f $v4/desktopApp/ymusic.icns ]] || die "no icon at $v4/desktopApp/ymusic.icns (set YMUSIC_V4_DIR)"
+[[ -f $v4/desktopApp/sparkmusic.icns ]] || die "no icon at $v4/desktopApp/sparkmusic.icns (set SPARKMUSIC_V4_DIR)"
 [[ $release == 1 && $identity == - ]] && die "--release needs CODESIGN_IDENTITY (the JVM app's Developer ID)"
 [[ $release == 1 && $profile == debug ]] && die "--release ships the release profile, not --debug"
-[[ $release == 1 && ( -z ${YMUSIC_MAC_APPLE_ID:-} || -z ${YMUSIC_MAC_APPLE_PASSWORD:-} || -z ${YMUSIC_MAC_TEAM_ID:-} ) ]] &&
-    die "--release needs YMUSIC_MAC_APPLE_ID, YMUSIC_MAC_APPLE_PASSWORD and YMUSIC_MAC_TEAM_ID to notarize"
+[[ $release == 1 && ( -z ${SPARKMUSIC_MAC_APPLE_ID:-} || -z ${SPARKMUSIC_MAC_APPLE_PASSWORD:-} || -z ${SPARKMUSIC_MAC_TEAM_ID:-} ) ]] &&
+    die "--release needs SPARKMUSIC_MAC_APPLE_ID, SPARKMUSIC_MAC_APPLE_PASSWORD and SPARKMUSIC_MAC_TEAM_ID to notarize"
 # The JVM app's floor: its updater offers this build to every Mac the JVM app runs on.
 min_os=$(sed -n 's/.*const val macosMin = "\([0-9.]*\)".*/\1/p' "$v4/buildSrc/src/main/kotlin/Dependencies.kt")
 [[ -n $min_os ]] || die "no macosMin in $v4/buildSrc/src/main/kotlin/Dependencies.kt"
@@ -67,22 +67,22 @@ min_os=$(sed -n 's/.*const val macosMin = "\([0-9.]*\)".*/\1/p' "$v4/buildSrc/sr
 if [[ $build == 1 ]]; then
     cargo_profile=()
     [[ $profile == release ]] && cargo_profile=(--release --features production)
-    # Line tables go into ymusic.dSYM, which Sentry symbolicates with; the binary keeps its symbols only.
-    (cd "$root" && MACOSX_DEPLOYMENT_TARGET=$min_os YMUSIC_V4_DIR=$v4 FFMPEG_BUILD_DIR=$ffmpeg_build \
+    # Line tables go into sparkmusic.dSYM, which Sentry symbolicates with; the binary keeps its symbols only.
+    (cd "$root" && MACOSX_DEPLOYMENT_TARGET=$min_os SPARKMUSIC_V4_DIR=$v4 FFMPEG_BUILD_DIR=$ffmpeg_build \
         CARGO_PROFILE_RELEASE_DEBUG=line-tables-only CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO=packed \
-        cargo build ${cargo_profile[@]+"${cargo_profile[@]}"} -p ymusic)
+        cargo build ${cargo_profile[@]+"${cargo_profile[@]}"} -p sparkmusic)
 fi
-binary=$target_dir/$profile/ymusic
+binary=$target_dir/$profile/sparkmusic
 [[ -f $binary ]] || die "no $profile binary at $binary"
 rm -rf "$out/debug"
 if [[ $profile == release ]]; then
     [[ -d $binary.dSYM ]] || die "no $binary.dSYM (built without CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO=packed?)"
     mkdir -p "$out/debug"
-    ditto "$binary.dSYM" "$out/debug/ymusic.dSYM"
+    ditto "$binary.dSYM" "$out/debug/sparkmusic.dSYM"
 fi
-# The version line the binary reports (crates/ymusic/build.rs reads the same inputs).
-version=${YMUSIC_VERSION_NAME:-$(sed -n 's/^ymusic\.versionName=//p' "$v4/gradle.properties" | tr -d '[:space:]')}
-version_code=${YMUSIC_VERSION_CODE:-$(sed -n 's/^ymusic\.versionCode=//p' "$v4/gradle.properties" | tr -d '[:space:]')}
+# The version line the binary reports (crates/sparkmusic/build.rs reads the same inputs).
+version=${SPARKMUSIC_VERSION_NAME:-$(sed -n 's/^sparkmusic\.versionName=//p' "$v4/gradle.properties" | tr -d '[:space:]')}
+version_code=${SPARKMUSIC_VERSION_CODE:-$(sed -n 's/^sparkmusic\.versionCode=//p' "$v4/gradle.properties" | tr -d '[:space:]')}
 [[ -n $version && -n $version_code ]] || die "no version in $v4/gradle.properties"
 
 app=$out/$APP_NAME.app
@@ -90,14 +90,14 @@ contents=$app/Contents
 frameworks=$contents/Frameworks
 rm -rf "$app"
 mkdir -p "$contents/MacOS" "$contents/Resources" "$frameworks"
-cp "$binary" "$contents/MacOS/YMusic"
+cp "$binary" "$contents/MacOS/SparkMusic"
 cp "$ffmpeg_root/pack/ffmpeg" "$contents/MacOS/ffmpeg"
-cp "$v4/desktopApp/ymusic.icns" "$contents/Resources/YMusic.icns"
+cp "$v4/desktopApp/sparkmusic.icns" "$contents/Resources/SparkMusic.icns"
 # macOS 26+ draws CFBundleIconName from Assets.car; older ones the .icns.
 [[ -f $v4/desktopApp/macos/Assets.car ]] && cp "$v4/desktopApp/macos/Assets.car" "$contents/Resources/Assets.car"
 printf 'APPL????' > "$contents/PkgInfo"
 
-# One file per library, named by its major version: ymusic links libav by its full version and
+# One file per library, named by its major version: sparkmusic links libav by its full version and
 # ffmpeg by its major one, and two names for one library would load it twice.
 for real in "$ffmpeg_root"/lib/lib*.dylib; do
     [[ -L $real ]] && continue
@@ -128,7 +128,7 @@ for dylib in "$frameworks"/*.dylib; do
     install_name_tool -id "@rpath/$(basename "$dylib")" "$dylib" 2>/dev/null
     relink "$dylib"
 done
-for executable in "$contents/MacOS/YMusic" "$contents/MacOS/ffmpeg"; do
+for executable in "$contents/MacOS/SparkMusic" "$contents/MacOS/ffmpeg"; do
     for rpath in $(rpaths "$executable"); do
         install_name_tool -delete_rpath "$rpath" "$executable" 2>/dev/null
     done
@@ -152,7 +152,7 @@ cat > "$contents/Info.plist" <<PLIST
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>YMusic</string>
+    <string>SparkMusic</string>
     <key>CFBundleIdentifier</key>
     <string>$bundle_id</string>
     <key>CFBundleInfoDictionaryVersion</key>
@@ -168,9 +168,9 @@ cat > "$contents/Info.plist" <<PLIST
     <key>CFBundleVersion</key>
     <string>$version</string>
     <key>CFBundleIconFile</key>
-    <string>YMusic</string>
+    <string>SparkMusic</string>
     <key>CFBundleIconName</key>
-    <string>YMusic</string>
+    <string>SparkMusic</string>
     <key>LSMinimumSystemVersion</key>
     <string>$min_os</string>
     <key>LSApplicationCategoryType</key>
@@ -187,7 +187,7 @@ cat > "$contents/Info.plist" <<PLIST
             <key>CFBundleURLName</key>
             <string>$bundle_id</string>
             <key>CFBundleURLSchemes</key>
-            <array><string>ymusic</string></array>
+            <array><string>sparkmusic</string></array>
         </dict>
     </array>
     <key>CFBundleDocumentTypes</key>
@@ -248,7 +248,7 @@ codesign --verify --deep --strict "$app"
 echo "$app ($version / $version_code, $bundle_id, macOS $min_os+): $(du -sh "$app" | cut -f1)"
 
 [[ $dmg == 1 ]] || exit 0
-# The release asset name (YMusicV4 release.yml): macos-arm64 / macos-intel.
+# The release asset name (SparkMusicV4 release.yml): macos-arm64 / macos-intel.
 dmg_arch=intel
 [[ $arch == arm64 ]] && dmg_arch=arm64
 dmg_file=$out/$APP_NAME-$version-macos-$dmg_arch.dmg
@@ -265,13 +265,13 @@ if [[ -z $dmgbuild ]]; then
 fi
 rm -f "$dmg_file"
 # One .app at the image root: the JVM updater copies out the first one it finds.
-"$dmgbuild" -s "$root/tools/dmg/settings.py" -D app="$app" -D icon="$contents/Resources/YMusic.icns" \
+"$dmgbuild" -s "$root/tools/dmg/settings.py" -D app="$app" -D icon="$contents/Resources/SparkMusic.icns" \
     -D background="$root/tools/dmg/background.png" "$APP_NAME" "$dmg_file"
 if [[ $identity != - ]]; then
     codesign --force --sign "$identity" --timestamp "$dmg_file"
 fi
 if [[ $release == 1 ]]; then
-    notary=(--apple-id "$YMUSIC_MAC_APPLE_ID" --password "$YMUSIC_MAC_APPLE_PASSWORD" --team-id "$YMUSIC_MAC_TEAM_ID")
+    notary=(--apple-id "$SPARKMUSIC_MAC_APPLE_ID" --password "$SPARKMUSIC_MAC_APPLE_PASSWORD" --team-id "$SPARKMUSIC_MAC_TEAM_ID")
     # A rejected submission can exit non-zero too; its id still leads to the log.
     submission=$(xcrun notarytool submit "$dmg_file" "${notary[@]}" --wait --output-format plist) || true
     submission_id=$(plutil -extract id raw -o - - <<<"$submission" 2>/dev/null) || die "notarytool submit failed: $submission"

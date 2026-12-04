@@ -2,7 +2,7 @@
 
 Module detail for the one-line summary in the root [`AGENTS.md`](../AGENTS.md) — read this before working inside the module.
 
-- **Binding** — our own QuickJS binding (vendored Bellard QuickJS, VERSION 2026-06-04, plus marked "YMusic
+- **Binding** — our own QuickJS binding (vendored Bellard QuickJS, VERSION 2026-06-04, plus marked "SparkMusic
   patch" sites in `quickjs.c`: V8-shaped `Function.prototype.toString` / `Error.stack` / `eval(TrustedScript)` / error messages,
   Chrome `Array#join` cycle guard, `JS_NewStringLatin1` for `atob`, ephemeron marking of weak map
   values in the cycle collector (`gc_scan`, `js_map_mark`), and flat-string storage access

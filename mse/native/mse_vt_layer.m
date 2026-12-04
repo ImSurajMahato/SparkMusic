@@ -214,7 +214,7 @@ int mse_vt_show(void *p, void *cv_pixel_buffer, int w, int h)
        vt_missed_bg, which made recover-on-foreground intermittent black. */
     if (layer.status == AVQueuedSampleBufferRenderingStatusFailed) {
         NSError *err = layer.error;
-        os_log(os_log_create("com.ymusic.mse", "v"),
+        os_log(os_log_create("com.sparkmusic.mse", "v"),
                "mse-v vt-show layer-failed %{public}s",
                err.localizedDescription.UTF8String ?: "?");
         [layer flush];
@@ -403,6 +403,6 @@ void mse_vt_hold_last(void *p)
     vt_hold_layer.contentsGravity = kCAGravityResize;
     [parent insertSublayer:vt_hold_layer above:layer];
     CGImageRelease(cg);
-    os_log(os_log_create("com.ymusic.mse", "v"), "mse-v hold-last still pinned");
+    os_log(os_log_create("com.sparkmusic.mse", "v"), "mse-v hold-last still pinned");
 }
 #endif

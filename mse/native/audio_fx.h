@@ -1,5 +1,5 @@
-#ifndef YMUSIC_AUDIO_FX_H
-#define YMUSIC_AUDIO_FX_H
+#ifndef SPARKMUSIC_AUDIO_FX_H
+#define SPARKMUSIC_AUDIO_FX_H
 
 #include <stdint.h>
 

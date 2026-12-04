@@ -10,7 +10,7 @@ ROOT="$(cd "$HERE/../.." && pwd)"
 BUILD="$HERE/build"
 FW_DIR="$ROOT/player/build/bin/iosSimulatorArm64/debugFramework"
 APP="$BUILD/PlayerLab.app"
-BUNDLE_ID="com.ymusic.iosplayerlab"
+BUNDLE_ID="com.sparkmusic.iosplayerlab"
 TARGET="arm64-apple-ios15.0-simulator"
 SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
 
@@ -19,7 +19,7 @@ echo "==> Building Player.framework (iosSimulatorArm64)..."
 [ -d "$FW_DIR/Player.framework" ] || { echo "framework not found at $FW_DIR"; exit 1; }
 
 # The WKWebView (YouTube) tab injects the built webview-js bundle; build it if missing.
-ENGINE_JS="$ROOT/webview-js/dist/webview_ymusic.js"
+ENGINE_JS="$ROOT/webview-js/dist/webview_sparkmusic.js"
 if [ ! -f "$ENGINE_JS" ]; then
     echo "==> Building webview-js bundle..."
     (cd "$ROOT/webview-js" && { [ -d node_modules ] || npm install; } && npm run build:prod)
@@ -55,7 +55,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Frameworks"
 cp "$BUILD/PlayerLab" "$APP/PlayerLab"
 cp -R "$FW_DIR/Player.framework" "$APP/Frameworks/"
-cp "$ENGINE_JS" "$APP/webview_ymusic.js"
+cp "$ENGINE_JS" "$APP/webview_sparkmusic.js"
 [ -f "$SAMPLE" ] && cp "$SAMPLE" "$APP/sample.mp4"
 
 cat > "$APP/Info.plist" <<'PLIST'
@@ -64,9 +64,9 @@ cat > "$APP/Info.plist" <<'PLIST'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key><string>PlayerLab</string>
-    <key>CFBundleIdentifier</key><string>com.ymusic.iosplayerlab</string>
+    <key>CFBundleIdentifier</key><string>com.sparkmusic.iosplayerlab</string>
     <key>CFBundleName</key><string>PlayerLab</string>
-    <key>CFBundleDisplayName</key><string>YMusic iOS Lab</string>
+    <key>CFBundleDisplayName</key><string>SparkMusic iOS Lab</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>CFBundleVersion</key><string>1</string>

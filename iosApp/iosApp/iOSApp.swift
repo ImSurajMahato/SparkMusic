@@ -1,10 +1,10 @@
 import AVFoundation
 import SwiftUI
 import UIKit
-import YMusicApp
+import SparkMusicApp
 
 // The iOS product shell: hosts the shared Compose UI (MainViewControllerKt.MainViewController from the
-// :commonUi YMusicApp framework), which builds the AppGraph over the AVFoundation local + WKWebView
+// :commonUi SparkMusicApp framework), which builds the AppGraph over the AVFoundation local + WKWebView
 // YouTube engines and runs the same App as the desktop/Android shells.
 
 struct ComposeView: UIViewControllerRepresentable {

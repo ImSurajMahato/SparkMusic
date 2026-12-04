@@ -21,12 +21,12 @@
 # QuickJS JNI bridge (same rule as androidApp): quickjs_jni.c resolves the class and these members
 # BY NAME (FindClass / GetStaticMethodID / the exception ctor), including non-native callback
 # methods invoked from C — the JNI floor above doesn't cover those.
--keep class io.ymusic.quickjs.QuickJsNative { *; }
--keep class io.ymusic.quickjs.QuickJsException { <init>(java.lang.String); }
+-keep class com.pearlspark.sparkmusic.quickjs.QuickJsNative { *; }
+-keep class com.pearlspark.sparkmusic.quickjs.QuickJsException { <init>(java.lang.String); }
 
 # mse_host_jni.c FindClass / INSTANCE / fire
--keep class io.ymusic.mse.MseJsEventBridge { *; }
--keep class io.ymusic.mse.MseLogBridge { *; }
+-keep class com.pearlspark.sparkmusic.mse.MseJsEventBridge { *; }
+-keep class com.pearlspark.sparkmusic.mse.MseLogBridge { *; }
 
 # androidx.annotation.Keep — same contract as Android. Annotate JNI/reflection
 # entry points; do not keep whole classes. NativeMseSink.onProgress is a no-op

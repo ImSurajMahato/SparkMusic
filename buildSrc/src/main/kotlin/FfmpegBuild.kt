@@ -23,7 +23,7 @@ import java.io.File
  *
  * Consumers that exec the CLI pack the whole directory: the Android apk (per ABI under
  * `lib/<abi>/`) and the desktop app (compose app-resources). Dev `:desktopApp:run` / tests point at
- * the staged host CLI via `-Dio.ymusic.ffmpeg`.
+ * the staged host CLI via `-Dcom.pearlspark.sparkmusic.ffmpeg`.
  */
 object FfmpegBuild {
     /** The ABIs the apk and the device tests ship; every Android native (quickjs, mse, ffmpeg) is built for each. */

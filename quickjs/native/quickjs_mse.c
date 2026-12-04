@@ -384,7 +384,7 @@ static int ios_av1_hw(void)
             ok = 1;
     }
     fprintf(stderr, "mse ios machine=%s av1=%d\n", machine, ok);
-    os_log_with_type(os_log_create("com.ymusic.mse", "v"), OS_LOG_TYPE_INFO,
+    os_log_with_type(os_log_create("com.sparkmusic.mse", "v"), OS_LOG_TYPE_INFO,
                      "mse ios machine=%{public}s av1=%d", machine, ok);
     return ok;
 }

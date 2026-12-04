@@ -1,5 +1,5 @@
-#ifndef YMUSIC_FILE_AV_H
-#define YMUSIC_FILE_AV_H
+#ifndef SPARKMUSIC_FILE_AV_H
+#define SPARKMUSIC_FILE_AV_H
 
 #include <stddef.h>
 #include <stdint.h>
