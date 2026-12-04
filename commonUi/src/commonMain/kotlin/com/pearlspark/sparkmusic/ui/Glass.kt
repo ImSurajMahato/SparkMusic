@@ -10,12 +10,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.Composable
 
 /**
  * Spark Music's glass card treatment: a translucent card fill that deepens toward the bottom,
  * clipped to a generous radius, with a hairline border lifted toward white so it reads as glass
  * on both the light and dark palettes.
  */
+@Composable
 internal fun Modifier.glassCard(shape: Shape = RoundedCornerShape(DesignSpacing.SettingsCardCorner)): Modifier =
     clip(shape)
         .background(
